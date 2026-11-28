@@ -53,7 +53,7 @@ class Selection(BaseModel):
     picks: list[Pick]
 
 
-def _log(model, request, outcome, started, completion, rejected):
+def _log(model, request, outcome, started, completion, rejected, provider=None):
     """Одна строка на попытку. Отсутствующие usage и цена не выдумываются."""
     row = {
         "time": datetime.now(timezone.utc).isoformat(),
@@ -63,6 +63,10 @@ def _log(model, request, outcome, started, completion, rejected):
         "outcome": outcome,
         "seconds": round(time.perf_counter() - started, 3),
     }
+    if provider in {"ollama", "openai"}:
+        row["provider"] = provider
+    if provider == "ollama":
+        row["usd"] = 0.0  # Только API-плата, без стоимости вычислений.
     if outcome == "invalid":
         row["rejected"] = rejected
     if completion is not None:
@@ -88,7 +92,8 @@ def pick(client, model, query, films):
     completion = None
 
     def finish(outcome, message, ids=None, rejected=None):
-        _log(model, request, outcome, started, completion, rejected or [])
+        _log(model, request, outcome, started, completion, rejected or [],
+             provider=getattr(client, "kino_provider", None))
         if message:
             print(message)
         return outcome, ids if ids is not None else []

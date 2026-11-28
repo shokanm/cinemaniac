@@ -47,5 +47,7 @@ def load_settings(env_file: Path) -> Settings:
 
 
 def create_client(settings: Settings):
-    return openai.OpenAI(base_url=settings.base_url, api_key=settings.api_key,
-                         timeout=180.0, max_retries=0)
+    client = openai.OpenAI(base_url=settings.base_url, api_key=settings.api_key,
+                           timeout=180.0, max_retries=0)
+    client.kino_provider = settings.provider
+    return client
