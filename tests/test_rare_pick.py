@@ -37,7 +37,7 @@ def test_pick_extracts_filters_then_sends_only_candidates(kino, catalog):
     assert kino.pick(client, "arbitrary-rare-model", query, catalog) == ("ok", ["test-1", "test-4"])
     assert len(client.calls) == 2
     first, second = client.calls
-    assert first["response_format"] is kino.Filters
+    assert issubclass(first["response_format"], kino.Filters)
     assert "picks" in second["response_format"].model_fields
     for call in client.calls:
         assert call["model"] == "arbitrary-rare-model"
@@ -81,6 +81,63 @@ def test_known_id_outside_filters_is_not_a_foreign_id(kino, catalog, capsys):
     last = rows()[-1]
     assert last["violations"] == ["test-3"]
     assert last["rejected"] == []
+
+
+def allowed_items(schema, field):
+    """Значения, которые реально уйдут серверу в JSON Schema."""
+    document = schema.model_json_schema()
+    array = next(part for part in document["properties"][field]["anyOf"]
+                 if part.get("type") == "array")
+    item = array["items"]
+    if "$ref" in item:
+        item = document["$defs"][item["$ref"].split("/")[-1]]
+    if "enum" in item:
+        return set(item["enum"])
+    if "const" in item:
+        return {item["const"]}
+    return None
+
+
+@pytest.mark.parametrize("field,catalog_field", [
+    ("languages", "languages"), ("must_genres", "genres"), ("exclude_genres", "genres"),
+])
+def test_outgoing_schema_restricts_words_to_catalog(kino, catalog, field, catalog_field):
+    from pydantic import ValidationError
+
+    client = RareClient()
+    assert kino.pick(client, "model", "кино", catalog)[0] == "ok"
+    schema = client.calls[0]["response_format"]
+    expected = {value for film in catalog for value in film[catalog_field]}
+    assert allowed_items(schema, field) == expected
+    assert all(value is None for value in schema().model_dump().values())
+    with pytest.raises(ValidationError):
+        schema.model_validate({field: ["слово вне словаря"]})
+
+
+def test_schema_vocabulary_depends_on_each_passed_catalog(kino, catalog):
+    first = RareClient()
+    kino.pick(first, "model", "кино", catalog)
+    other = [{**film, "languages": ["другой язык"], "genres": ["другой жанр"]}
+             for film in catalog]
+    second = RareClient()
+    kino.pick(second, "model", "кино", other)
+    original_schema = first.calls[0]["response_format"]
+    other_schema = second.calls[0]["response_format"]
+    assert allowed_items(other_schema, "languages") == {"другой язык"}
+    assert allowed_items(other_schema, "must_genres") == {"другой жанр"}
+    assert allowed_items(original_schema, "languages") == {
+        value for film in catalog for value in film["languages"]}
+
+
+def test_empty_catalog_schema_cannot_invent_words(kino):
+    from pydantic import ValidationError
+
+    client = RareClient(picks=payload(status="no_match"))
+    assert kino.pick(client, "model", "кино", []) == ("no_match", [])
+    schema = client.calls[0]["response_format"]
+    assert schema.model_validate({"languages": [], "must_genres": []})
+    with pytest.raises(ValidationError):
+        schema.model_validate({"languages": ["несуществующий язык"]})
 
 
 def test_foreign_and_constraint_violating_ids_are_distinguished(kino, catalog, capsys):
