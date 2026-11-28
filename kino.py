@@ -151,7 +151,7 @@ def _complete(client, model, messages, schema):
 
 
 def _log(model, request, outcome, started, completion, rejected, provider=None, step="choice",
-         request_id=None, filters=None, violations=None):
+         request_id=None, filters=None, violations=None, mode=None, outside_candidates=None):
     """Одна строка на попытку. Отсутствующие usage и цена не выдумываются."""
     row = {
         "time": datetime.now(timezone.utc).isoformat(),
@@ -171,6 +171,10 @@ def _log(model, request, outcome, started, completion, rejected, provider=None, 
         row["filters"] = filters
     if violations is not None:
         row["violations"] = violations
+    if mode is not None:
+        row["mode"] = mode
+    if outside_candidates is not None:
+        row["outside_candidates"] = outside_candidates
     if outcome == "invalid":
         row["rejected"] = rejected
     if completion is not None:
@@ -331,6 +335,60 @@ def candidates(query, films, k=30):
     if not eligible:
         return []
     return retrieval.ranked_ids(query, eligible, min(k, 30))
+
+
+def pick_big(client, model, query, films):
+    """Epic: один выбор среди кандидатов, факты и проверка только из аргумента."""
+    catalog = {film["id"]: film for film in films}
+    try:
+        candidate_ids = candidates(query, films, k=30)
+    except (RuntimeError, OSError, ValueError):
+        print("Не удалось отобрать кандидатов. Проверьте локальный encoder и индекс.")
+        return "invalid", []
+    if (len(candidate_ids) > 30 or len(candidate_ids) != len(set(candidate_ids))
+            or any(fid not in catalog for fid in candidate_ids)):
+        print("Отбор кандидатов отклонён проверкой каталога.")
+        return "invalid", []
+    selected = [catalog[fid] for fid in candidate_ids]
+    allowed = set(candidate_ids)
+    data = (f"<каталог>{json.dumps(selected, ensure_ascii=False)}</каталог>\n"
+            f"<запрос>{query}</запрос>")
+    request = (f"<каталог>{json.dumps(candidate_ids, ensure_ascii=False)}</каталог>\n"
+               f"<запрос>{query}</запрос>")
+    request_id = uuid4().hex
+    provider = getattr(client, "kino_provider", None)
+    started = time.perf_counter()
+    completion, error = _complete(client, model, [
+        {"role": "system", "content": INSTRUCTIONS}, {"role": "user", "content": data}], Selection)
+
+    def finish(outcome, message, ids=None, rejected=None, outside=None):
+        _log(model, request, outcome, started, completion, rejected or [],
+             provider=provider, request_id=request_id, mode="candidates",
+             outside_candidates=outside or [])
+        print(message)
+        return outcome, ids if ids is not None else []
+
+    if error:
+        return finish(error, f"Не удалось получить рекомендации: {error}.")
+    selection = completion.choices[0].message.parsed
+    ids = [item.film_id for item in selection.picks]
+    rejected = [fid for fid in ids if fid not in catalog]
+    outside = [fid for fid in ids if fid in catalog and fid not in allowed]
+    if (rejected or outside or len(ids) != len(set(ids)) or len(ids) > 3
+            or (selection.status == "ok" and not ids)
+            or (selection.status == "no_match" and ids)):
+        return finish("invalid", "Ответ модели отклонён проверкой кандидатов и выдачи.",
+                      rejected=rejected, outside=outside)
+    if selection.status == "no_match":
+        return finish("no_match", f"Подходящих фильмов среди кандидатов нет. {selection.reason}")
+
+    # Весь ответ уже проверен: до этого момента ни один фильм не напечатан.
+    lines = []
+    for item in selection.picks:
+        film = catalog[item.film_id]
+        lines.append(f"{film['title']} ({film['year']}), {film['minutes']} мин\n"
+                     f"{film['description']}\nПочему: {item.why}")
+    return finish("ok", "\n\n".join(lines), ids=ids)
 
 
 if __name__ == "__main__":
