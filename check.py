@@ -80,7 +80,7 @@ def run_suite(client, model, films, queries, runs=1):
         raise ValueError("Число повторов должно быть положительным целым.")
     started = time.perf_counter()
     results, outcomes = [], Counter()
-    rejected_count = 0
+    rejected_count, violation_count = 0, 0
     known = {film["id"] for film in films}
     journal = Path("calls.jsonl")
     for run in range(1, runs + 1):
@@ -94,16 +94,22 @@ def run_suite(client, model, films, queries, runs=1):
                         if row.get("model") == model and row.get("outcome") == "invalid"
                         for fid in row.get("rejected", []) if fid not in known]
             rejected_count += len(rejected)
+            violations = [fid for row in rows if row.get("model") == model
+                          for fid in row.get("violations", []) if fid in known]
+            violation_count += len(violations)
             outcomes[outcome] += 1
             results.append({"query": item["query"], "run": run, "outcome": outcome,
                             "ids": ids, "passed": evaluate(outcome, ids, item.get("expect")),
-                            "expect": item.get("expect"), "rejected": rejected})
+                            "expect": item.get("expect"), "rejected": rejected,
+                            "violations": violations,
+                            "filters": next((row["filters"] for row in rows if "filters" in row), None)})
     labelled = [row for row in results if row["passed"] is not None]
     passed = sum(row["passed"] for row in labelled)
     return {"time": datetime.now(timezone.utc).isoformat(), "model": model,
             "runs": runs, "cases": len(queries), "total": len(results),
             "seconds": round(time.perf_counter() - started, 3),
             "outcomes": dict(outcomes), "rejected_ids": rejected_count,
+            "constraint_violations": violation_count,
             "expectations": {"passed": passed, "total": len(labelled),
                              "rate": passed / len(labelled) if labelled else None},
             "results": results}
@@ -146,6 +152,7 @@ def main(argv=None) -> int:
         return 1
     print("Исходы:", json.dumps(report["outcomes"], ensure_ascii=False))
     print(f"Отклонённых чужих ID: {report['rejected_ids']}")
+    print(f"Нарушений условий до проверки: {report['constraint_violations']}")
     expected = report["expectations"]
     score = f"{expected['rate']:.1%}" if expected["rate"] is not None else "нет ожиданий"
     print(f"Пройдено ожиданий: {expected['passed']} из {expected['total']} ({score})")

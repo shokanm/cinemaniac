@@ -44,6 +44,12 @@ def _aggregate(values, *, integer=False):
 
 
 def summarize(rows):
+    steps = dict(Counter(row.get("step", "choice") for row in rows))
+    selection_rows = [row for row in rows if row.get("step", "choice") in {"filters", "choice"}]
+    request_ids = {row["request_id"] for row in selection_rows
+                   if isinstance(row.get("request_id"), str) and row["request_id"]}
+    legacy_requests = sum(row.get("step", "choice") == "choice" and not row.get("request_id")
+                          for row in selection_rows)
     usages = [row.get("usage") if isinstance(row.get("usage"), dict) else {}
               for row in rows]
     tokens = {
@@ -60,6 +66,8 @@ def summarize(rows):
              else row.get("usd") for row in rows]
     return {
         "calls": len(rows),
+        "requests": len(request_ids) + legacy_requests,
+        "steps": steps,
         "outcomes": dict(Counter(row["outcome"] for row in rows)),
         "tokens": tokens,
         "seconds": _aggregate([row.get("seconds") for row in rows]),
@@ -83,6 +91,8 @@ def main(argv=None) -> int:
         return 1 if errors else 0
     summary = summarize(rows)
     print(f"Вызовов: {summary['calls']}")
+    print(f"Запросов подбора: {summary['requests']}")
+    print("Шаги:", json.dumps(summary["steps"], ensure_ascii=False))
     print("Исходы:", json.dumps(summary["outcomes"], ensure_ascii=False))
     for field, label in (("prompt_tokens", "Вход"), ("completion_tokens", "Выход"),
                          ("total_tokens", "Всего"), ("reasoning_tokens", "Рассуждения")):

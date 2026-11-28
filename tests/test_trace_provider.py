@@ -24,13 +24,14 @@ def test_pick_records_explicit_provider_without_usage(kino, films, provider, kno
     client = StubClient(payload("test-1"), usage=False)
     client.kino_provider = provider
     assert kino.pick(client, "same-model", "unit-query", films) == ("ok", ["test-1"])
-    row = json.loads(Path("calls.jsonl").read_text())
-    assert row["provider"] == provider
-    assert row.get("usd") == known_price
+    rows = [json.loads(line) for line in Path("calls.jsonl").read_text().splitlines()]
+    assert len(rows) == 2
+    assert all(row["provider"] == provider and row.get("usd") == known_price for row in rows)
 
 
 def test_unmarked_client_does_not_imply_local_price(kino, films):
     client = StubClient(payload("test-1"))
     kino.pick(client, "qwen3.5:4b", "unit-query", films)
-    row = json.loads(Path("calls.jsonl").read_text())
-    assert row.get("usd") is None
+    rows = [json.loads(line) for line in Path("calls.jsonl").read_text().splitlines()]
+    assert len(rows) == 2
+    assert all(row.get("usd") is None for row in rows)

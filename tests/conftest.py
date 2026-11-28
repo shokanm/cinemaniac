@@ -48,8 +48,9 @@ class StubClient:
     """Вызывает переданную Pydantic-схему; никаких запросов в API."""
 
     def __init__(self, data=None, *, error=None, refusal=None, missing_parsed=False,
-                 usage=True, finish="stop"):
+                 usage=True, finish="stop", filter_data=None):
         self.data = data
+        self.filter_data = filter_data if filter_data is not None else {}
         self.error = error
         self.refusal = refusal
         self.missing_parsed = missing_parsed
@@ -78,7 +79,11 @@ class StubClient:
             raise openai.LengthFinishReasonError(completion=completion)
         parsed = None
         if not self.refusal and not self.missing_parsed:
-            parsed = kwargs["response_format"].model_validate(self.data)
+            schema = kwargs["response_format"]
+            # Базовые проверки выдачи используют отсутствие условий; отдельная
+            # RareClient проверяет явно заданные фильтры и ошибки каждого шага.
+            data = self.filter_data if "max_minutes" in schema.model_fields else self.data
+            parsed = schema.model_validate(data)
         message = SimpleNamespace(parsed=parsed, refusal=self.refusal, content=None)
         return SimpleNamespace(id=completion.id, usage=completion.usage,
                                choices=[SimpleNamespace(message=message,

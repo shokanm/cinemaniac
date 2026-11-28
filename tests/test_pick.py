@@ -27,13 +27,15 @@ def journal():
 def run(kino, films, client):
     result = kino.pick(client, MODEL, QUERY, films)
     rows = journal()
-    assert len(client.calls) == 1
-    assert len(rows) == 1, "Одна строка журнала на попытку вызова"
-    row = rows[0]
+    assert len(client.calls) in {1, 2}
+    assert len(rows) == len(client.calls), "Одна строка журнала на попытку вызова"
+    assert [r["step"] for r in rows] == ["filters", "choice"][:len(rows)]
+    row = rows[-1]
     assert row["model"] == MODEL
     assert row["outcome"] == result[0]
     assert QUERY in row["request"]
-    assert all(f["id"] in row["request"] for f in films)
+    if row["step"] == "choice":
+        assert all(f["id"] in row["request"] for f in films)
     assert datetime.fromisoformat(row["time"]).tzinfo is not None
     assert row["seconds"] >= 0
     if result[0] != "ok":
@@ -127,7 +129,7 @@ def test_missing_usage_is_not_invented(kino, films):
 def test_model_schema_and_full_prompt_use_arguments(kino, films):
     client = StubClient(payload("test-3"))
     run(kino, films, client)
-    call = client.calls[0]
+    call = client.calls[-1]
     assert call["model"] == MODEL
     assert issubclass(call["response_format"], BaseModel)
     messages = call["messages"]
@@ -154,6 +156,6 @@ def test_journal_appends_for_each_call(kino, films):
     kino.pick(client, MODEL, "первый запрос", films)
     kino.pick(client, MODEL, "второй запрос", films)
     rows = journal()
-    assert len(rows) == 2
+    assert len(rows) == 4
     assert "первый запрос" in rows[0]["request"]
-    assert "второй запрос" in rows[1]["request"]
+    assert "второй запрос" in rows[2]["request"]

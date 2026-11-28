@@ -13,7 +13,7 @@ from test_rare_filters import catalog  # noqa: F401 общая вымышлен�
 
 class RareClient:
     def __init__(self, filters=None, picks=None, *, filter_options=None, choice_options=None):
-        self.filters = StubClient(filters or {}, **(filter_options or {}))
+        self.filters = StubClient(filter_data=filters, **(filter_options or {}))
         self.choice = StubClient(picks if picks is not None else payload("test-1"),
                                  **(choice_options or {}))
         self.calls = []
