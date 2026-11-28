@@ -1,5 +1,6 @@
 """Подбор из переданного каталога. Импорт не запускает приложение."""
 
+import argparse
 import json
 import time
 from datetime import datetime, timezone
@@ -7,7 +8,12 @@ from pathlib import Path
 from typing import Literal
 
 import openai
-from pydantic import BaseModel, ConfigDict, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
+
+from config import create_client, load_settings
+
+
+ROOT = Path(__file__).resolve().parent
 
 
 INSTRUCTIONS = """Ты подбираешь фильмы только из предоставленного каталога.
@@ -138,3 +144,66 @@ def pick(client, model, query, films):
         lines.append(f"{film['title']} ({film['year']}), {film['minutes']} мин\n"
                      f"{film['description']}\nПочему: {item.why}")
     return finish("ok", "\n\n".join(lines), ids=ids)
+
+
+class Film(BaseModel):
+    """Проверка полей файла каталога перед первым вызовом модели."""
+
+    model_config = ConfigDict(strict=True)
+
+    id: str = Field(min_length=1)
+    title: str = Field(min_length=1)
+    year: int = Field(gt=0)
+    minutes: int = Field(gt=0)
+    genres: list[str]
+    countries: list[str]
+    languages: list[str]
+    description: str = Field(min_length=1)
+
+
+def load_films(path: Path) -> list[dict]:
+    try:
+        films = json.loads(path.read_text(encoding="utf-8"))
+        validated = TypeAdapter(list[Film]).validate_python(films)
+    except (OSError, UnicodeError, json.JSONDecodeError, ValidationError) as error:
+        # Не печатаем весь исходный документ или traceback.
+        raise ValueError("Каталог не читается или содержит некорректные данные. "
+                         "Проверьте путь, JSON и поля фильмов.") from error
+    if not validated:
+        raise ValueError("Каталог не должен быть пустым.")
+    ids = [film.id for film in validated]
+    if len(ids) != len(set(ids)):
+        raise ValueError("Каталог содержит повторяющиеся ID.")
+    return [film.model_dump() for film in validated]
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(prog="kino.py", description="Подбор фильмов из каталога")
+    parser.add_argument("query", help="Запрос к подбору фильмов в кавычках")
+    parser.add_argument("--catalog", type=Path, default=ROOT / "films.json",
+                        help="Путь к каталогу (по умолчанию films.json рядом с kino.py)")
+    args = parser.parse_args(argv)
+    if not args.query.strip():
+        parser.error("Запрос не должен быть пустым.")
+
+    try:
+        films = load_films(args.catalog)
+        settings = load_settings(ROOT / ".env")
+    except (ValueError, OSError) as error:
+        print(f"Ошибка входных данных: {error}")
+        return 2
+
+    try:
+        client = create_client(settings)
+    except (openai.OpenAIError, ValueError):
+        print("Не удалось создать клиент модели. Проверьте настройки.")
+        return 2
+    try:
+        outcome, _ = pick(client, settings.model, args.query, films)
+    finally:
+        client.close()
+    return 0 if outcome in {"ok", "no_match"} else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
