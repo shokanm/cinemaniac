@@ -1,0 +1,139 @@
+{
+  "time": "2026-11-28T17:39:08.001388+00:00",
+  "builder_commit": "52900289b2d3dd42203c4de5182c5b5ab0861efe",
+  "scope": "Real catalog and index preparation; retrieval smoke only, not end-to-end recommendation evaluation",
+  "archive": {
+    "url": "https://www.cs.cmu.edu/~ark/personas/data/MovieSummaries.tar.gz",
+    "retrieved_at": "2026-11-28T17:36:09.338126+00:00",
+    "bytes": 48002242,
+    "sha256": "6c3bd3d42046c4b87e2267f2e2599ba6f651b8ad23a8998237c3d2bb338ac559",
+    "transport": "HTTP ranges, ETag 2dc74c2-518419c7e0a40"
+  },
+  "films": 1041,
+  "common_unchanged": 41,
+  "new_cmu": 1000,
+  "verified_common_links": 28,
+  "selection": {
+    "rows_total": 81741,
+    "base_count": 41,
+    "added": 1000,
+    "skipped": {
+      "invalid_metadata": 39482,
+      "missing_summary": 39531,
+      "linked_common": 28,
+      "not_selected": 1700
+    }
+  },
+  "index": {
+    "passages": 1041,
+    "dimension": 384,
+    "max_norm_error": 2.220446049250313e-16,
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "load_seconds": 3.3157655839968356,
+    "encode_seconds": 6.848277625002083
+  },
+  "retrieval_smoke": [
+    {
+      "query": "история о семье и дружбе",
+      "ids": [
+        "f-024",
+        "f-018",
+        "f-037",
+        "f-021",
+        "f-004",
+        "f-033",
+        "f-019",
+        "f-003",
+        "f-001",
+        "f-034",
+        "f-007",
+        "f-002",
+        "f-041",
+        "f-035",
+        "cmu-2682566",
+        "f-027",
+        "cmu-9084375",
+        "f-022",
+        "cmu-9230147",
+        "cmu-5315533",
+        "cmu-4762630",
+        "f-020",
+        "f-028",
+        "f-023",
+        "cmu-8609183",
+        "cmu-9084983",
+        "f-040",
+        "f-010",
+        "f-005",
+        "cmu-3223932"
+      ],
+      "count": 30,
+      "seconds": 3.5783367500043823,
+      "all_ids_known": true,
+      "metadata_constraints_satisfied": true
+    },
+    {
+      "query": "қазақ тілінде 90 минуттан аспайтын фильм",
+      "ids": [
+        "f-041"
+      ],
+      "count": 1,
+      "seconds": 0.010255582994432189,
+      "all_ids_known": true,
+      "metadata_constraints_satisfied": true
+    }
+  ],
+  "artifacts": {
+    "films_big.json": {
+      "bytes": 1011732,
+      "sha256": "5bfc357d6fc74469678ad4655efdc6b5074abc2f0bfddba752fa01b15f247fc2"
+    },
+    "catalog_manifest.json": {
+      "bytes": 32559,
+      "sha256": "0b9e04611571c2a21720a60b13c8dfbe4d22b45390d62648cad49cbbee654248"
+    },
+    "epic_index.json": {
+      "bytes": 11221177,
+      "sha256": "6fcb4e9da477a4bc625bce243109f616bf2e410abbf90bd573b8a109667cff73"
+    },
+    "index_manifest.json": {
+      "bytes": 20027,
+      "sha256": "020a581b7315568181dfc6b2538b99afa7e5ac96387bd44cfc376b218838e30e"
+    },
+    "cmu_links.json": {
+      "bytes": 8184,
+      "sha256": "06d46c3f127042b7223fc5563629649699ad27658982e7b8769e9343486af496"
+    },
+    "cmu_links_audit.json": {
+      "bytes": 18353,
+      "sha256": "6837ede4f5c42fa685cd5cc6a60decf3a9946dc38ec72b90e4f9af2d39ccb150"
+    },
+    "encoder_provenance.json": {
+      "bytes": 3396,
+      "sha256": "75568743c8386317cf13c75988662832161a8a395e071252b2f2585c061af822"
+    }
+  },
+  "unchanged_files_sha256": {
+    "calls.jsonl": "fc199d9156b8f5dcf30262d25b3d15a07b77439acdde0ac4749ecf5c4304ad8b",
+    "check/kino_check.py": "658efbb0437ce4ebf3901ee3946d2a08aee5cf05e51a4ee0316cd1ed83251a31",
+    "check/kino_probe.py": "bf4661e2291655d87618bcde039998f0d57c5b788904c0216893d4a42fe7df5f",
+    "common_check.json": "5b81cd2aaeadbb014e7f61b598be3982de2f77f8d9c624041fbfb5bf5a66d056",
+    "evaluation.json": "90d5e2f0b8ae74186906cf86d4db939da0c17d97d4817a5db7d70249d2a59881",
+    "films.json": "23b98a65b9bfd6406a66b2977461a0771b3e980d584dbd457ea93996dde8fb6b",
+    "memory_report.json": "a3127b5ca0720e074e1fb52a5ec25839908f85eee476a5d15aad4ccbfb75fcd6",
+    "queries.json": "3b13ab77289635930894ce82e3fef866a2efde0584e90b3c17e87e52dd8aacd0",
+    "rare_check.json": "fb5279f35f2582839c202008d00924df46497bf14c4c26f67723b6366b36c190",
+    "rare_check_full_retry.json": "ddcf02d905852a9093b2ba7555e29dba274aa62334cc363ccbb284fb9fa5bb2e",
+    "rare_check_r05.json": "ef912ad1375f00fdbc78877d5cbc9f84daa7d1a48a3c0b754abd10bc3c5f22ec",
+    "rare_check_r05_retry.json": "4ab4c365116c23e347cc0aa422e09c12e32a1e57afe6b54fde4f6670144ed34c",
+    "rare_qwen35.json": "a6d91a22ba803ff5a52b760288e58797a54da376db5596667f2e906544379f07",
+    "rare_qwen35_r05.json": "b5197672d95421e9a0a8876203119350246c558e4e71cd17a57e23d3034ae1ec",
+    "rare_qwen3_neutral.json": "f8191e43f0ec40fe82517ac5b6bd02076c8326ad191d786bee46b2620970556d",
+    "rare_qwen3_neutral_r05.json": "939f423bc22e80067d706b168217cc1593516914291f635f2bfe55dc57eded9e",
+    "rare_qwen3_neutral_r05_retry.json": "74045ca7d540ff0177e5985e5bbc616db02f3c9ae8a48626b6ccf3d81bffe668",
+    "Инструкция для студентов.pdf": "65badd23c0331d8c55429b5b3f0e53170b55fcf2ad4a71cfd5019e92a0103103",
+    "Киноманьяк.png": "0a0a5acfabc8037098c5fd447151b2ec09cba6b45b376f773cbec51892a8b199"
+  },
+  "llm_api_calls": 0,
+  "platform": "macOS-27.2.1-arm64-arm-64bit"
+}
