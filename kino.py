@@ -310,5 +310,28 @@ def main(argv=None) -> int:
     return 0 if outcome in {"ok", "no_match"} else 1
 
 
+def candidates(query, films, k=30):
+    """Epic: явные ограничения кодом, затем локальный поиск по описаниям."""
+    if type(k) is not int or k < 0:
+        raise ValueError("k должен быть неотрицательным целым числом.")
+    if not films or k == 0:
+        return []
+    import retrieval
+
+    try:
+        filters = Filters(**retrieval.query_filters(query))
+    except ValidationError:
+        # Противоречивые явные условия не имеют подходящих записей.
+        return []
+    eligible, seen = [], set()
+    for film in films:
+        if film["id"] not in seen and matches_filters(film, filters):
+            eligible.append(film)
+            seen.add(film["id"])
+    if not eligible:
+        return []
+    return retrieval.ranked_ids(query, eligible, min(k, 30))
+
+
 if __name__ == "__main__":
     raise SystemExit(main())
