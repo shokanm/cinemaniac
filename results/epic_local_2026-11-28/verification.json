@@ -1,0 +1,73 @@
+{
+  "verified_at": "2026-11-28T18:42:30.395831+00:00",
+  "commit": "5fe3650401aa784d371e96c6da1d0c7f9fbd8e4d",
+  "exit_codes": {
+    "retrieval": 1,
+    "pipeline": 1
+  },
+  "exit_code_note": "Both reports are complete; exit 1 reflects failed quality expectations, not technical failure.",
+  "cases": 30,
+  "retrieval": {
+    "passed": 23,
+    "total": 26,
+    "rate": 0.8846153846153846
+  },
+  "expectations": {
+    "passed": 26,
+    "total": 30,
+    "rate": 0.8666666666666667
+  },
+  "retrieval_missed_query_numbers": [
+    2,
+    5,
+    7
+  ],
+  "pipeline_failed_query_numbers": [
+    2,
+    5,
+    7,
+    11
+  ],
+  "kazakh": {
+    "query_numbers": [
+      5,
+      6,
+      7,
+      21,
+      25
+    ],
+    "identification": "Kazakh-specific Cyrillic letters, reviewed against query texts",
+    "retrieval": {
+      "passed": 3,
+      "total": 5
+    },
+    "expectations": {
+      "passed": 3,
+      "total": 5
+    }
+  },
+  "checks": {
+    "same_shortlists_in_both_runs": true,
+    "journal_rows": 30,
+    "unique_request_ids": 30,
+    "returned_ids_known_unique_max_three_and_in_candidates": true,
+    "journal_requests_match_inputs": true,
+    "expectations_and_hits_recomputed": true,
+    "usage_and_api_seconds_recomputed": true,
+    "tracked_files_unchanged_before_document_update": 67,
+    "root_calls_lines_unchanged": 729,
+    "root_calls_sha256": "fc199d9156b8f5dcf30262d25b3d15a07b77439acdde0ac4749ecf5c4304ad8b"
+  },
+  "artifact_sha256": {
+    "run_manifest.json": "1eb7d4a4843a3fec785b85db71ca4b445d9d1a751e0107384a826af46ca15ab5",
+    "retrieval.json": "38f459550f4975ee4fc01163e238ba77a57dacc95f38f5070e5f8d34397eafdb",
+    "pipeline_qwen35.json": "0c14302d3055d7f6f5195206f54359e4d91730d1ce39d2cab9303a417861a7d0",
+    "calls.jsonl": "cc6bcdd1e37b0780953d025d69dc5ae8aa926771200381fcd2eb797c88aa1aa3"
+  },
+  "limitations": [
+    "One run per mode, not a stability estimate.",
+    "No cloud comparison or external Epic check yet.",
+    "Reasoning token usage is unavailable for all 30 calls, not measured zero.",
+    "USD 0 is Ollama API fee, not free computation."
+  ]
+}
