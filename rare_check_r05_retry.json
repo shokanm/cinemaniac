@@ -1,0 +1,56 @@
+{
+  "time": "2026-11-28T14:04:17.592947+00:00",
+  "scope": "R05 only; unchanged external check_journal against working-tree calls.jsonl; not full git archive HEAD verification",
+  "base_commit": "63a00aba4a118892dadda8085d3ba43f313e01d1",
+  "checks": {
+    "R05": {
+      "ok": true,
+      "note": "прогонов по самому редкому запросу: qwen3.5:4b 5, qwen3-neutral 3"
+    }
+  },
+  "runs_per_model": {
+    "qwen3.5:4b": 5,
+    "qwen3-neutral": 3
+  },
+  "targeted_report": "rare_qwen3_neutral_r05_retry.json",
+  "targeted_report_sha256": "74045ca7d540ff0177e5985e5bbc616db02f3c9ae8a48626b6ccf3d81bffe668",
+  "query_numbers": [
+    4,
+    15,
+    17
+  ],
+  "new_requests": 3,
+  "new_api_calls": 6,
+  "new_steps": {
+    "filters": 3,
+    "choice": 3
+  },
+  "new_usage": {
+    "input_tokens": 9455,
+    "output_tokens": 340,
+    "unknown": 0
+  },
+  "journal": {
+    "rows": 729,
+    "broken": 0,
+    "sha256": "fc199d9156b8f5dcf30262d25b3d15a07b77439acdde0ac4749ecf5c4304ad8b",
+    "original_rows": 723,
+    "original_prefix_unchanged": true,
+    "original_prefix_sha256": "a4a37ab5bd829272a0acaf74966793e6ade6223fb004e056b20822bc6a86faa4"
+  },
+  "unchanged_files_sha256": {
+    "rare_qwen35.json": "a6d91a22ba803ff5a52b760288e58797a54da376db5596667f2e906544379f07",
+    "rare_qwen3_neutral.json": "f8191e43f0ec40fe82517ac5b6bd02076c8326ad191d786bee46b2620970556d",
+    "rare_check.json": "fb5279f35f2582839c202008d00924df46497bf14c4c26f67723b6366b36c190",
+    "common_check.json": "5b81cd2aaeadbb014e7f61b598be3982de2f77f8d9c624041fbfb5bf5a66d056",
+    "evaluation.json": "90d5e2f0b8ae74186906cf86d4db939da0c17d97d4817a5db7d70249d2a59881",
+    "memory_report.json": "a3127b5ca0720e074e1fb52a5ec25839908f85eee476a5d15aad4ccbfb75fcd6",
+    "rare_qwen35_r05.json": "b5197672d95421e9a0a8876203119350246c558e4e71cd17a57e23d3034ae1ec",
+    "rare_qwen3_neutral_r05.json": "939f423bc22e80067d706b168217cc1593516914291f635f2bfe55dc57eded9e",
+    "rare_check_r05.json": "ef912ad1375f00fdbc78877d5cbc9f84daa7d1a48a3c0b754abd10bc3c5f22ec",
+    "check/kino_check.py": "658efbb0437ce4ebf3901ee3946d2a08aee5cf05e51a4ee0316cd1ed83251a31",
+    "check/kino_probe.py": "bf4661e2291655d87618bcde039998f0d57c5b788904c0216893d4a42fe7df5f",
+    "Инструкция для студентов.pdf": "65badd23c0331d8c55429b5b3f0e53170b55fcf2ad4a71cfd5019e92a0103103",
+    "Киноманьяк.png": "0a0a5acfabc8037098c5fd447151b2ec09cba6b45b376f773cbec51892a8b199"
+  }
+}
