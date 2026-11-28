@@ -53,12 +53,12 @@ class Selection(BaseModel):
     picks: list[Pick]
 
 
-def _log(model, request, outcome, started, completion, rejected, provider=None):
+def _log(model, request, outcome, started, completion, rejected, provider=None, step="choice"):
     """Одна строка на попытку. Отсутствующие usage и цена не выдумываются."""
     row = {
         "time": datetime.now(timezone.utc).isoformat(),
         "model": model,
-        "step": "choice",
+        "step": step,
         "request": request,
         "outcome": outcome,
         "seconds": round(time.perf_counter() - started, 3),
