@@ -1,0 +1,67 @@
+{
+ "seed": 847607,
+ "items": {
+  "S01": {
+   "ok": true,
+   "note": ""
+  },
+  "S02": {
+   "ok": true,
+   "note": ""
+  },
+  "S03": {
+   "ok": true,
+   "note": ""
+  },
+  "S04": {
+   "ok": true,
+   "note": ""
+  },
+  "R01": {
+   "ok": true,
+   "note": "запросов 30, с expect 30"
+  },
+  "S05": {
+   "ok": true,
+   "note": ""
+  },
+  "S21": {
+   "ok": true,
+   "note": ""
+  },
+  "R05": {
+   "ok": true,
+   "note": "прогонов по самому редкому запросу: qwen3.5:4b 5, qwen3-neutral 3"
+  },
+  "L03": {
+   "ok": true,
+   "note": "прогонов по самому редкому запросу: qwen3.5:4b 5, qwen3-neutral 3"
+  },
+  "E01": {
+   "ok": true,
+   "note": ""
+  },
+  "E05": {
+   "ok": false,
+   "note": "самый длинный request 539 символов, больше всего входных токенов 6154, каталог 890206 символов"
+  },
+  "L01": {
+   "ok": false,
+   "note": "нет: .pre-commit-config.yaml, .github/workflows"
+  },
+  "S06": {
+   "ok": false,
+   "note": "cause: Network connectivity is disabled, but the requested data wasn't found in the cache: https://files.pythonhosted.org/packages/33/c3/8190c2a9bc1776056b6d08b7d8d1782ad843ca3dc049b52de0f2053b546d/openai-3.60.0-py3-none-any.whl |  | hint: `openai` (v3.60.0) was included because `cinemaniac` (v0.1.0) depends on `openai`"
+  }
+ },
+ "info": [
+  "Коммитов: 50",
+  "Для сверки с источником: Вечное сияние чистого разума (2004, 108 мин); Нечто (1982, 109 мин); Приключения Паддингтона 2 (2017, 104 мин)",
+  "Журнал: 729 строк; исходы {'ok': 607, 'no_match': 104, 'no_connection': 1, 'invalid': 17}; модели {'qwen3.5:4b': 375, 'qwen3-neutral:latest': 171, 'qwen3-neutral': 183}; $0.0000; отклонённых id 0. Эти числа должны совпасть с README."
+ ],
+ "levels": {
+  "Epic": true,
+  "Legendary": true,
+  "Rare": true
+ }
+}

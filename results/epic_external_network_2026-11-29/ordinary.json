@@ -1,0 +1,143 @@
+{
+ "seed": 536274,
+ "items": {
+  "S01": {
+   "ok": true,
+   "note": ""
+  },
+  "S02": {
+   "ok": true,
+   "note": ""
+  },
+  "S03": {
+   "ok": true,
+   "note": ""
+  },
+  "S04": {
+   "ok": true,
+   "note": ""
+  },
+  "R01": {
+   "ok": true,
+   "note": "запросов 30, с expect 30"
+  },
+  "S05": {
+   "ok": true,
+   "note": ""
+  },
+  "S21": {
+   "ok": true,
+   "note": ""
+  },
+  "R05": {
+   "ok": true,
+   "note": "прогонов по самому редкому запросу: qwen3.5:4b 5, qwen3-neutral 3"
+  },
+  "L03": {
+   "ok": true,
+   "note": "прогонов по самому редкому запросу: qwen3.5:4b 5, qwen3-neutral 3"
+  },
+  "E01": {
+   "ok": true,
+   "note": ""
+  },
+  "E05": {
+   "ok": false,
+   "note": "самый длинный request 539 символов, больше всего входных токенов 6154, каталог 890206 символов"
+  },
+  "L01": {
+   "ok": false,
+   "note": "нет: .pre-commit-config.yaml, .github/workflows"
+  },
+  "S06": {
+   "ok": true,
+   "note": ""
+  },
+  "S07": {
+   "ok": true,
+   "note": "прошло 537"
+  },
+  "S08": {
+   "ok": true,
+   "note": ""
+  },
+  "S09": {
+   "ok": true,
+   "note": "верный ответ"
+  },
+  "S18": {
+   "ok": true,
+   "note": ""
+  },
+  "S10": {
+   "ok": true,
+   "note": "чужой id"
+  },
+  "S11": {
+   "ok": true,
+   "note": "повтор"
+  },
+  "S12": {
+   "ok": true,
+   "note": "четыре фильма"
+  },
+  "S13": {
+   "ok": true,
+   "note": "no_match"
+  },
+  "S14": {
+   "ok": true,
+   "note": "отказ"
+  },
+  "S15": {
+   "ok": true,
+   "note": "обрезанный ответ"
+  },
+  "S16": {
+   "ok": true,
+   "note": "нет связи"
+  },
+  "S17": {
+   "ok": true,
+   "note": "ошибка API 503"
+  },
+  "S19": {
+   "ok": true,
+   "note": ""
+  },
+  "S20": {
+   "ok": true,
+   "note": ""
+  },
+  "R02": {
+   "ok": true,
+   "note": ""
+  },
+  "R03": {
+   "ok": true,
+   "note": ""
+  },
+  "R04": {
+   "ok": true,
+   "note": ""
+  },
+  "L02": {
+   "ok": false,
+   "note": "status схемы не принимает clarify"
+  },
+  "E02": {
+   "ok": false,
+   "note": "RuntimeError: Локальный encoder не подготовлен: нужны веса и provenance.json."
+  }
+ },
+ "info": [
+  "Коммитов: 50",
+  "Для сверки с источником: Прибытие (2016, 116 мин); Интерстеллар (2014, 169 мин); Тюльпан (2008, 100 мин)",
+  "Журнал: 729 строк; исходы {'ok': 607, 'no_match': 104, 'no_connection': 1, 'invalid': 17}; модели {'qwen3.5:4b': 375, 'qwen3-neutral:latest': 171, 'qwen3-neutral': 183}; $0.0000; отклонённых id 0. Эти числа должны совпасть с README."
+ ],
+ "levels": {
+  "Epic": true,
+  "Legendary": true,
+  "Rare": true
+ }
+}

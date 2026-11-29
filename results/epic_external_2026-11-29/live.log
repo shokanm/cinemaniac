@@ -1,0 +1,30 @@
+Проверка cinemaniac, коммит acc883ce6c, seed 847607
+
+Common: есть провалы: S06
+  ok   S01 файлы на месте
+  ok   S02 нет ключей и .env в git, включая историю
+  ok   S03 каталог films.json
+  ok   S04 набор queries.json
+  ok   S05 журнал calls.jsonl читается
+  FAIL S06 uv sync --frozen  (cause: Network connectivity is disabled, but the requested data wasn't found in the cache: https://files.pythonhosted.org/packages/33/c3/8190c2a9bc1776056b6d08b7d8d1782ad843ca3dc049b52de0f2053b546d/openai-3.60.0-py3-none-any.whl |  | hint: `openai` (v3.60.0) was included because `cinemaniac` (v0.1.0) depends on `openai`)
+  ok   S21 журнал совпадает с queries.json
+
+Rare: автопроверка пройдена
+  ok   R01 30+ запросов, у каждого expect  (запросов 30, с expect 30)
+  ok   R05 две модели: каждый запрос набора в журнале 3+ раз  (прогонов по самому редкому запросу: qwen3.5:4b 5, qwen3-neutral 3)
+
+Epic: есть провалы: E05
+  ok   E01 films_big.json: 1000+ фильмов
+  FAIL E05 в журнале есть прогон со всем каталогом в промпте  (самый длинный request 539 символов, больше всего входных токенов 6154, каталог 890206 символов)
+
+Legendary: есть провалы: L01
+  FAIL L01 SPEC.md, AGENTS.md, pre-commit, CI с pytest  (нет: .pre-commit-config.yaml, .github/workflows)
+  ok   L03 одна модель: каждый запрос набора в журнале 5+ раз  (прогонов по самому редкому запросу: qwen3.5:4b 5, qwen3-neutral 3)
+
+Живой прогон: автопроверка пройдена
+
+Коммитов: 50
+Для сверки с источником: Шоу Трумана (1998, 103 мин); Нечто (1982, 109 мин); Развод Надера и Симин (2011, 123 мин)
+Журнал: 729 строк; исходы {'ok': 607, 'no_match': 104, 'no_connection': 1, 'invalid': 17}; модели {'qwen3.5:4b': 375, 'qwen3-neutral:latest': 171, 'qwen3-neutral': 183}; $0.0000; отклонённых id 0. Эти числа должны совпасть с README.
+
+Ручную часть ментор проверяет отдельно: факты каталога, README, журнал и видео для Legendary.

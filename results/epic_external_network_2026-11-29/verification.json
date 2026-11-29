@@ -1,0 +1,153 @@
+{
+  "verified_at": "2026-11-29T14:25:40.518321+00:00",
+  "checked_commit": "acc883ce6ce2a9c50477ba112efbd8c60da2c554",
+  "seed": 536274,
+  "summary": {
+    "ordinary": {
+      "S": {
+        "passed": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08",
+          "S09",
+          "S10",
+          "S11",
+          "S12",
+          "S13",
+          "S14",
+          "S15",
+          "S16",
+          "S17",
+          "S18",
+          "S19",
+          "S20",
+          "S21"
+        ],
+        "failed": [],
+        "not_run": []
+      },
+      "R": {
+        "passed": [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05"
+        ],
+        "failed": [],
+        "not_run": []
+      },
+      "E": {
+        "passed": [
+          "E01"
+        ],
+        "failed": [
+          "E02",
+          "E05"
+        ],
+        "not_run": [
+          "E03",
+          "E04"
+        ]
+      }
+    },
+    "live": {
+      "S": {
+        "passed": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08",
+          "S09",
+          "S10",
+          "S11",
+          "S12",
+          "S13",
+          "S14",
+          "S15",
+          "S16",
+          "S17",
+          "S18",
+          "S19",
+          "S20",
+          "S21"
+        ],
+        "failed": [],
+        "not_run": []
+      },
+      "R": {
+        "passed": [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05"
+        ],
+        "failed": [],
+        "not_run": []
+      },
+      "E": {
+        "passed": [
+          "E01"
+        ],
+        "failed": [
+          "E02",
+          "E05"
+        ],
+        "not_run": [
+          "E03",
+          "E04"
+        ]
+      },
+      "V": {
+        "passed": [
+          "V00",
+          "V01",
+          "V02",
+          "V03",
+          "V04",
+          "V05"
+        ],
+        "failed": [],
+        "not_run": []
+      }
+    }
+  },
+  "epic_passed": false,
+  "return_codes_are_not_epic_verdict": true,
+  "return_code_explanation": "kino_check.py returns nonzero for S failures or V failures with --live; Epic/Legendary failures require inspecting items.",
+  "failures": {
+    "E02": "Ignored local encoder weights/provenance are absent from git archive HEAD; candidate checks stop before E03/E04.",
+    "E05": "Checker reads only root calls.jsonl; recorded full-catalog calls exist separately under results/."
+  },
+  "prior_offline_attempt": "results/epic_external_2026-11-29/",
+  "prior_offline_issue": "S06: missing cached openai 3.60.0 wheel; both original reports preserved.",
+  "prior_files_unchanged_before_document_update": 110,
+  "paid_model_calls": 0,
+  "live_provider": "ollama",
+  "live_model": "qwen3.5:4b",
+  "live_url": "http://127.0.0.1:11434/v1",
+  "checker_files_unmodified": true,
+  "production_code_unmodified": true,
+  "artifact_sha256": {
+    "results/epic_external_2026-11-29/execution.json": "e8be64f34fcf20a25c2ee5c42ca32a7bdcb3592fcaaa28307f6c40cdfbde76da",
+    "results/epic_external_2026-11-29/live.json": "f9bc4d74c31644c6fd55d65f4a8edfe051643e62b4954b044049b327497f474e",
+    "results/epic_external_2026-11-29/live.log": "9e83df520783bf064565362c4cfe5655d1e82e28bc9945a50ef8c0bb89f70d4e",
+    "results/epic_external_2026-11-29/ordinary.json": "2dbdf62aae3d8da18ec2b2d2f879b1d3e0c81ae286293d83875b91592deb56b1",
+    "results/epic_external_2026-11-29/ordinary.log": "fe30e75dabeab38148e06b36b34f136eebe5786b7e37fd4df5a584b833af24ae",
+    "results/epic_external_network_2026-11-29/execution.json": "21ead7ae5f4c06b7733ce02bf620276ea0c4279391f8b3054792b228dd71f7cd",
+    "results/epic_external_network_2026-11-29/live.json": "6f5702d83fd7d4823a6f1375863c3ff8a3d0687fd46b6dfaae0d17af2313f30e",
+    "results/epic_external_network_2026-11-29/live.log": "6760e25072ce7eaf337bb3a11a1d3dfa2628c9d0fad2a1dc25c7dedea4576ac4",
+    "results/epic_external_network_2026-11-29/ordinary.json": "0ded3de1c4a36383af56487a9c22423cd75c535556645e43908380a4da0a64f4",
+    "results/epic_external_network_2026-11-29/ordinary.log": "fe9eb3cb7f1f12d16e3be1b013e4aaf35ef5a6aab5ced709df750c85d3c9c262"
+  }
+}
