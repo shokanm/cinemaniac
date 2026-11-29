@@ -1,0 +1,29 @@
+{
+  "model": "gpt-5-nano-2025-08-07",
+  "checked_on": "2026-11-29",
+  "encoding": "o200k_base",
+  "context_window": 400000,
+  "max_input_tokens": 272000,
+  "max_completion_tokens": 2000,
+  "reasoning_effort": "minimal",
+  "service_tier": "default",
+  "max_retries": 0,
+  "input_usd_per_million": "0.05",
+  "output_usd_per_million": "0.40",
+  "model_source": "https://developers.openai.com/api/docs/models/gpt-5-nano.md",
+  "pricing_source": "https://developers.openai.com/api/docs/pricing.md",
+  "reasoning_source": "https://developers.openai.com/api/docs/guides/latest-model/gpt-5.md",
+  "deprecation_source": "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create",
+  "capabilities": {
+    "chat_completions": true,
+    "structured_outputs": true
+  },
+  "lifecycle": {
+    "status": "deprecated",
+    "announced_shutdown_date": "2026-12-11"
+  },
+  "scope": "Candidate for one-off educational baseline before shutdown; not a long-term default.",
+  "current_code_compatible": false,
+  "required_change": "Make cloud reasoning effort configurable and bind minimal into approved request fingerprints. Current E-29/_complete hard-codes none; do not run this candidate unchanged.",
+  "artifact_type": "model_proposal_not_runtime_profile"
+}

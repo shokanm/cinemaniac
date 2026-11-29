@@ -1,0 +1,38 @@
+{
+  "prepared_at": "2026-11-29T05:50:49.503157+00:00",
+  "commit": "dc5c151603b7f325f97d84ce49ca8149a8f32f4a",
+  "inputs": {
+    "catalog": {
+      "path": "/Users/shokanmustafa/Documents/NFACTORIAL courses/AI Engineer/Course materials/cinemaniac/films_big.json",
+      "sha256": "5bfc357d6fc74469678ad4655efdc6b5074abc2f0bfddba752fa01b15f247fc2"
+    },
+    "queries": {
+      "path": "/Users/shokanmustafa/Documents/NFACTORIAL courses/AI Engineer/Course materials/cinemaniac/queries_epic.json",
+      "sha256": "7f6c9698530b8b4b6e2ebfdd32c946285c17643a05bfc96a210ddbe739d62f19"
+    }
+  },
+  "prior_plan": {
+    "path": "results/epic_cloud_preparation_2026-11-29/plan.json",
+    "sha256": "98e1f0d6a92c9d92a96ddb92048f4951364b61166452113c0e121e644d967407"
+  },
+  "tokenizer": {
+    "package": "tiktoken",
+    "version": "0.14.0",
+    "encoding": "o200k_base",
+    "model_mapping_verified_locally": true,
+    "cache": ".cache/tiktoken"
+  },
+  "checks": {
+    "network_and_client_creation_blocked": true,
+    "model_calls": 0,
+    "within_model_context_and_input_limit": true,
+    "estimate_and_context_ceiling_below_one_dollar": true
+  },
+  "production_code_changed": false,
+  "local_preparation_seconds": 1.3580297499865992,
+  "note": "This is a pricing proposal, not an executable approved plan; runtime none is incompatible with proposed minimal.",
+  "artifact_sha256": {
+    "model.json": "9e2c9e4bb17d3c721fd6b5e01f60a9010b8500ca712884d3822cc83cd4b6ad22",
+    "budget.json": "b0bcff72cc93f983085f7edd7f8cbc59a6662037683c3b47ad9fd38fae378829"
+  }
+}
