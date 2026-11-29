@@ -1,0 +1,251 @@
+{
+  "started_at": "2026-11-29T06:26:01.191815+00:00",
+  "ended_at": "2026-11-29T06:26:40.989878+00:00",
+  "seconds": 39.797994791006204,
+  "completed_suite": true,
+  "failure_type": null,
+  "attempted_calls": 30,
+  "reserved_ceiling_usd": "0.6210",
+  "approved_budget_usd": "1.00",
+  "observations": [
+    {
+      "number": 1,
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpSeJcjiPCQP78NnqSGwWQXAkbkBq",
+      "finish_reason": "stop"
+    },
+    {
+      "number": 2,
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpSeOUhYjtXFHKc1RSDBNlyKrmTGW",
+      "finish_reason": "stop"
+    },
+    {
+      "number": 3,
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpSeQt9BS9MybMoIWn8k7Pq07o4YL",
+      "finish_reason": "stop"
+    },
+    {
+      "number": 4,
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpSeSiZlxg8W4CE2CF6k3AAkGZOxk",
+      "finish_reason": "stop"
+    },
+    {
+      "number": 5,
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpSeUMWdfRaMhUM3YOuyh4tpSrkdQ",
+      "finish_reason": "stop"
+    },
+    {
+      "number": 6,
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpSeWFXUzdmnSQnasCHEJZdbWXTQj",
+      "finish_reason": "stop"
+    },
+    {
+      "number": 7,
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpSeXfclnVMPVcphTLuyBROajqxLI",
+      "finish_reason": "stop"
+    },
+    {
+      "number": 8,
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpSeZe8xibGUb84laHZyn4531U8jZ",
+      "finish_reason": "stop"
+    },
+    {
+      "number": 9,
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpSebeg2rb8JdEaHhtVlG2DA9BZwX",
+      "finish_reason": "stop"
+    },
+    {
+      "number": 10,
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpSeds4YsPUDdnGlajhdt5xFat7tI",
+      "finish_reason": "stop"
+    },
+    {
+      "number": 11,
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpSeffJ910NM9beBrpgJJJbq5iDbT",
+      "finish_reason": "stop"
+    },
+    {
+      "number": 12,
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpSehBCZhn65NvZoN84dMv30ODL8n",
+      "finish_reason": "stop"
+    },
+    {
+      "number": 13,
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpSeirWg9KeO9uAZ85CvnC5M5WY2Q",
+      "finish_reason": "stop"
+    },
+    {
+      "number": 14,
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "error_type": "RateLimitError",
+      "http_status": 429
+    },
+    {
+      "number": 15,
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "error_type": "RateLimitError",
+      "http_status": 429
+    },
+    {
+      "number": 16,
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "error_type": "RateLimitError",
+      "http_status": 429
+    },
+    {
+      "number": 17,
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "error_type": "RateLimitError",
+      "http_status": 429
+    },
+    {
+      "number": 18,
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "error_type": "RateLimitError",
+      "http_status": 429
+    },
+    {
+      "number": 19,
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "error_type": "RateLimitError",
+      "http_status": 429
+    },
+    {
+      "number": 20,
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "error_type": "RateLimitError",
+      "http_status": 429
+    },
+    {
+      "number": 21,
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpSep3zToen2ZjZxgTZ6dyIZFiIkb",
+      "finish_reason": "stop"
+    },
+    {
+      "number": 22,
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "error_type": "RateLimitError",
+      "http_status": 429
+    },
+    {
+      "number": 23,
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "error_type": "RateLimitError",
+      "http_status": 429
+    },
+    {
+      "number": 24,
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "error_type": "RateLimitError",
+      "http_status": 429
+    },
+    {
+      "number": 25,
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "error_type": "RateLimitError",
+      "http_status": 429
+    },
+    {
+      "number": 26,
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "error_type": "RateLimitError",
+      "http_status": 429
+    },
+    {
+      "number": 27,
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "error_type": "RateLimitError",
+      "http_status": 429
+    },
+    {
+      "number": 28,
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "error_type": "RateLimitError",
+      "http_status": 429
+    },
+    {
+      "number": 29,
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "error_type": "RateLimitError",
+      "http_status": 429
+    },
+    {
+      "number": 30,
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "error_type": "RateLimitError",
+      "http_status": 429
+    }
+  ],
+  "secret_values_recorded": false
+}

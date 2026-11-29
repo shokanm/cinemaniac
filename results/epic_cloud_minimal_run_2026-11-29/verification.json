@@ -1,0 +1,83 @@
+{
+  "verified_at": "2026-11-29T06:29:02.802931+00:00",
+  "commit": "39879f6d0a2607637a03ba9bbf740e0be96ef975",
+  "attempts": 30,
+  "model_responses": 14,
+  "http_429": 16,
+  "technical_api_errors": 16,
+  "invalid_answers": 1,
+  "expectations": {
+    "passed": 5,
+    "total": 30,
+    "rate": 0.16666666666666666
+  },
+  "passed_query_numbers": [
+    1,
+    3,
+    4,
+    9,
+    11
+  ],
+  "rejected_ids": [
+    {
+      "query_number": 2,
+      "film_id": "cmu-6990658"
+    }
+  ],
+  "kazakh": {
+    "query_numbers": [
+      5,
+      6,
+      7,
+      21,
+      25
+    ],
+    "passed": 0,
+    "total": 5,
+    "http_429": 1
+  },
+  "known_usage": {
+    "calls": 14,
+    "unknown_calls": 16,
+    "prompt_tokens": 3051053,
+    "cached_input_tokens": 2830464,
+    "uncached_input_tokens": 220589,
+    "completion_tokens": 853,
+    "standard_uncached_partial_estimate_usd": "0.15289385",
+    "standard_cache_aware_partial_estimate_usd": "0.02552297",
+    "full_run_price_known": false,
+    "invoice_verified": false,
+    "note": "Tariff calculations for the 14 responses with usage only. Missing usage for 16 HTTP 429 is not priced as zero."
+  },
+  "budget": {
+    "user_limit_usd": "1.00",
+    "reserved_ceiling_usd": "0.6210",
+    "automatic_retries": 0,
+    "attempt_count_within_approved_plan": true,
+    "no_extra_paid_attempts": true
+  },
+  "checks": {
+    "all_new_requests_match_input_queries_and_full_catalogue": true,
+    "unique_request_ids": 30,
+    "returned_ids_known_unique_at_most_three": true,
+    "expectations_and_usage_recomputed": true,
+    "actual_model_and_default_tier_confirmed_for_all_14_responses": true,
+    "tracked_files_unchanged_before_document_update": 86,
+    "prior_result_files_unchanged": 15,
+    "root_calls_lines": 729,
+    "local_epic_calls_lines": 30
+  },
+  "limitations": [
+    "Sixteen HTTP 429 responses prevent complete quality/token/price comparison.",
+    "Exact HTTP 429 cause and retry-after headers were not retained; no distinction between quota and throughput is inferred.",
+    "Elapsed time includes failed requests and cached context; it is not an isolated speed-up measurement.",
+    "No cloud rerun, expectation edits or replacement of poor answers was performed."
+  ],
+  "artifact_sha256": {
+    "run_manifest.json": "e8d28d5777323468bd020303de29ab0ed52bb47639d4a989436507a9b66c55a8",
+    "calls.jsonl": "a5b586342a99638753aeff20756c54335a176b7ab83f19081e36026f31e558b5",
+    "execution.json": "ae788ede0e8dd738753f31aa1e9ac2ba650d6e9d5aa0b4ef0b59538b7c2708ed",
+    "full_catalog.json": "570b3836d7858eb7fd14115b39e8648a94b44c40a626abe206123ce7a732921a",
+    "comparison.json": "4bc07033618e788c9b2ee258dad7872b4e04354c35d51bb288386334e39ed4f6"
+  }
+}
