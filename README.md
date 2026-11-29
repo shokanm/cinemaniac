@@ -1,6 +1,6 @@
 # Киноманьяк
 
-Учебный проект первого модуля NFactorial AI Engineer. Завершены Common, Rare и Epic. Для Legendary реализован Telegram-бот и проверен диалог с локальной моделью.
+Учебный проект первого модуля NFactorial AI Engineer. Выполнены Common, Rare, Epic и Legendary.
 
 **Итоговая проверка Legendary на `edbee02`.** В обычном режиме прошли 34 из 34 пунктов, в живом — 40 из 40, включая L01–L03 и пять запросов к локальной `qwen3.5:4b`. В обоих режимах прошли 584 теста. На запрос о мультфильме 2031 года модель вернула `clarify` с пустой выдачей. Проверка V01 засчитала ответ с замечанием, поскольку ожидался `no_match`. [Обычный отчёт](results/legendary_external_edbee02_2026-11-29/ordinary.json) · [Живой отчёт](results/legendary_external_edbee02_2026-11-29/live.json)
 
