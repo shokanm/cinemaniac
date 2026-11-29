@@ -4,6 +4,7 @@ import hashlib
 import json
 import math
 import re
+from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 
@@ -12,6 +13,17 @@ ROOT = Path(__file__).resolve().parent
 MODEL_NAME = "intfloat/multilingual-e5-small"
 MODEL_PATH = ROOT / "models" / "multilingual-e5-small"
 INDEX_PATH = ROOT / "epic_index.json"
+
+
+class EncoderUnavailable(RuntimeError):
+    """Необязательные ресурсы E5 отсутствуют."""
+
+
+THEMES = {
+    "семья": "family", "отбасы": "family",
+    "космос": "space", "ғарыш": "space",
+    "суд": "court", "сот": "court",
+}
 
 # Это ограниченная грамматика явных условий, а не разбор всего естественного языка.
 GENRES = {
@@ -65,6 +77,8 @@ def query_filters(query):
 @lru_cache(maxsize=1)
 def _encoder():
     """Только заранее подготовленная локальная копия с записанной ревизией."""
+    if not MODEL_PATH.exists():
+        raise EncoderUnavailable("Локальная модель E5 отсутствует.")
     try:
         provenance = json.loads((MODEL_PATH / "provenance.json").read_text(encoding="utf-8"))
         revision = provenance["revision"]
@@ -73,10 +87,16 @@ def _encoder():
             raise ValueError("Неверная ревизия encoder.")
     except (OSError, ValueError, KeyError, TypeError) as error:
         raise RuntimeError("Локальный encoder не подготовлен: нужны веса и provenance.json.") from error
+    if not (MODEL_PATH / "model.safetensors").exists():
+        raise EncoderUnavailable("Локальные веса E5 отсутствуют.")
     try:
         from sentence_transformers import SentenceTransformer
+    except ModuleNotFoundError as error:
+        if error.name == "sentence_transformers":
+            raise EncoderUnavailable("Пакет sentence-transformers отсутствует.") from error
+        raise RuntimeError("Нарушены зависимости локального encoder.") from error
     except ImportError as error:
-        raise RuntimeError("Для локального encoder установите зависимости: uv sync --extra epic.") from error
+        raise RuntimeError("Не удалось импортировать локальный encoder.") from error
     try:
         encoder = SentenceTransformer(str(MODEL_PATH), device="cpu", local_files_only=True,
                                       trust_remote_code=False, cache_folder=str(ROOT / ".cache" / "encoder"))
@@ -143,10 +163,52 @@ def encode_texts(texts):
     return result
 
 
+def _lexical_features(text):
+    features = Counter()
+    for word in re.findall(r"\w+", text.casefold().replace("ё", "е")):
+        word = THEMES.get(word, word)
+        features[("word", word)] += 1
+        features.update(("tri", word[i:i + 3]) for i in range(len(word) - 2))
+    return features
+
+
+def lexical_ranked_ids(query, films, k):
+    """TF-IDF по переданным карточкам, косинус с запросом."""
+    if type(k) is not int or k < 0:
+        raise ValueError("k должно быть целым неотрицательным числом.")
+    if not films or k == 0:
+        return []
+    documents = [_lexical_features(f"{film['title']}\n{film['description']}") for film in films]
+    frequency = Counter()
+    for document in documents:
+        frequency.update(document.keys())
+    query_terms = _lexical_features(query)
+    idf = {term: 1 + math.log((1 + len(films)) / (1 + frequency[term]))
+           for term in frequency.keys() | query_terms.keys()}
+    query_weights = {term: count * idf[term] for term, count in query_terms.items()}
+    query_norm = math.hypot(*query_weights.values())
+
+    def similarity(index):
+        if not query_norm:
+            return 0.0
+        document = documents[index]
+        norm = math.sqrt(sum((count * idf[term]) ** 2 for term, count in document.items()))
+        if not norm:
+            return 0.0
+        dot = sum(weight * document[term] * idf[term] for term, weight in query_weights.items())
+        return dot / (norm * query_norm)
+
+    order = sorted(range(len(films)), key=similarity, reverse=True)
+    return [films[index]["id"] for index in order[:min(k, 30)]]
+
+
 def ranked_ids(query, films, k):
     texts = [f"query: {query}"] + [
         f"passage: {film['title']}\n{film['description']}" for film in films]
-    values = encode_texts(texts)
+    try:
+        values = encode_texts(texts)
+    except EncoderUnavailable:
+        return lexical_ranked_ids(query, films, k)
     if len(values) != len(texts):
         raise RuntimeError("Отсутствуют векторы запроса или описаний.")
     vectors = [_vector(value) for value in values]
