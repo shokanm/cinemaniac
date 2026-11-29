@@ -1,0 +1,110 @@
+{
+  "prepared_at": "2026-11-29T06:21:49.889544+00:00",
+  "checked_on": "2026-11-29",
+  "commit": "390f81cbc7f69b9acb68caa32fe98c2d40835863",
+  "status": "prepared_for_review_no_paid_run",
+  "inputs": {
+    "catalog": {
+      "path": "/Users/shokanmustafa/Documents/NFACTORIAL courses/AI Engineer/Course materials/cinemaniac/films_big.json",
+      "sha256": "5bfc357d6fc74469678ad4655efdc6b5074abc2f0bfddba752fa01b15f247fc2"
+    },
+    "queries": {
+      "path": "/Users/shokanmustafa/Documents/NFACTORIAL courses/AI Engineer/Course materials/cinemaniac/queries_epic.json",
+      "sha256": "7f6c9698530b8b4b6e2ebfdd32c946285c17643a05bfc96a210ddbe739d62f19"
+    }
+  },
+  "prior_proposal": {
+    "path": "/Users/shokanmustafa/Documents/NFACTORIAL courses/AI Engineer/Course materials/cinemaniac/results/epic_cloud_budget_1usd_2026-11-29/budget.json",
+    "sha256": "b0bcff72cc93f983085f7edd7f8cbc59a6662037683c3b47ad9fd38fae378829"
+  },
+  "local_baseline": {
+    "path": "/Users/shokanmustafa/Documents/NFACTORIAL courses/AI Engineer/Course materials/cinemaniac/results/epic_local_2026-11-28/pipeline_qwen35.json",
+    "sha256": "0c14302d3055d7f6f5195206f54359e4d91730d1ce39d2cab9303a417861a7d0"
+  },
+  "tokenizer": {
+    "package": "tiktoken",
+    "version": "0.14.0",
+    "encoding": "o200k_base",
+    "mapping_source": "https://github.com/openai/tiktoken/blob/0.14.0/tiktoken/model.py",
+    "mapping_sha256": "600f26902d1cf6a1a5f54e37be988b3e0d911f1ff17ba7060bb361f9b5295521",
+    "vocabulary_url": "https://openaipublic.blob.core.windows.net/encodings/o200k_base.tiktoken",
+    "vocabulary_sha256": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d",
+    "vocabulary_bytes": 3613922,
+    "vocabulary_verified": true,
+    "cache_directory": ".cache/tiktoken",
+    "environment": "Temporary uv --with overlay; base environment, pyproject.toml and uv.lock unchanged."
+  },
+  "sources": {
+    "model": "https://developers.openai.com/api/docs/models/gpt-5-nano.md",
+    "pricing": "https://developers.openai.com/api/docs/pricing.md",
+    "reasoning": "https://developers.openai.com/api/docs/guides/latest-model/gpt-5.md",
+    "deprecation": "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create"
+  },
+  "model_status": {
+    "status": "deprecated",
+    "announced_shutdown_date": "2026-12-11",
+    "max_input_tokens": 272000,
+    "account_availability_checked": false
+  },
+  "run_constraints": {
+    "budget_limit_usd": "1.00",
+    "provider": "openai",
+    "base_url": "https://api.openai.com/v1",
+    "service_tier": "default",
+    "reasoning_effort": "minimal",
+    "max_completion_tokens": 2000,
+    "max_retries": 0,
+    "timeout_seconds": 180,
+    "runs": 1,
+    "planned_calls": 30,
+    "note": "These are constraints for a future separately approved run; no client was created."
+  },
+  "summary": {
+    "film_count": 1041,
+    "query_count": 30,
+    "catalog_tokens": 217477,
+    "input_tokens_estimate_min": 226255,
+    "input_tokens_estimate_max": 226306,
+    "total_input_tokens_estimate": 6788394,
+    "total_output_token_limit": 60000,
+    "minimum_input_limit_headroom": 45694,
+    "minimum_context_headroom": 171694,
+    "estimated_usd": "0.3634197",
+    "ceiling_usd": "0.621",
+    "budget_headroom_usd": "0.379",
+    "local_preparation_seconds": 1.3085682499950053
+  },
+  "approval": {
+    "paid_run_approved": false,
+    "blocked_without_explicit_approval": true
+  },
+  "checks": {
+    "network_and_client_creation_blocked": true,
+    "model_calls": 0,
+    "plan_valid_for_current_code": true,
+    "all_30_request_fingerprints_match_prior_minimal_proposal": true,
+    "within_context_and_input_limits": true,
+    "within_one_dollar_budget": true,
+    "prior_result_files_unchanged": 12,
+    "tracked_files_unchanged_before_document_update": 83,
+    "root_calls_lines": 729,
+    "local_epic_calls_lines": 30
+  },
+  "assumptions": [
+    "All 1041 films and all 30 queries unchanged; one run, no retries.",
+    "Standard public endpoint, without tools, regional premiums or special processing tiers.",
+    "Uncached standard rates; no cache discount assumed. Input is a local estimate, catalogue JSON count is exact.",
+    "2000 output tokens includes both reasoning and visible answer; length/quality remain unmeasured.",
+    "USD API fee estimate, not an invoice; taxes/conversion are outside this calculation."
+  ],
+  "artifact_sha256": {
+    "profile.json": "8796e0ff349b05fbf614d8b40d85ae9d04eb479ad043f682bda5dd420d8ea968",
+    "plan.json": "ed748637f81719bb6173831082eafc904934955735747e5549c6f7917929d0d2"
+  },
+  "reproduction": {
+    "environment": "UV_CACHE_DIR=.cache/uv TIKTOKEN_CACHE_DIR=.cache/tiktoken",
+    "command": "uv run --offline --frozen --no-sync --no-env-file --no-python-downloads --with tiktoken==0.14.0 python",
+    "calculation": "plan_full_catalog(films, queries, profile, tiktoken.encoding_for_model(profile[\"model\"]), runs=1)",
+    "note": "Load profile.json and unchanged films_big.json/queries_epic.json; use a fresh output folder. Cache must already be prepared."
+  }
+}
