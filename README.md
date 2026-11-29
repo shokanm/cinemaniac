@@ -374,6 +374,8 @@ print(plan["catalog_tokens"], plan["estimated_usd"], plan["ceiling_usd"])
 
 Корневой журнал содержит 759 строк. Первые 729 сохранены побайтно, следующие 30 скопированы из [реального полнокаталожного прогона](results/epic_cloud_rate_limits_run_2026-11-29/calls.jsonl) после сверки SHA-256. Итог по исходам — 607 `ok`, 132 `no_match`, 19 `invalid`, 1 `no_connection`. Отклонено два чужих ID. По моделям — 375 вызовов qwen3.5:4b, 183 qwen3-neutral, 171 qwen3-neutral:latest и 30 gpt-5-nano-2025-08-07. Добавление записей обошлось без новых вызовов API.
 
+**Итог Epic.** Коммит `aa86bd6` прошёл S01–S21, R01–R05 и E01–E05 в обоих режимах. В живом режиме прошли V00–V05. В чистой копии прошли 572 теста. Отдельные результаты — [обычный отчёт](results/epic_external_portable_2026-11-29/ordinary.json) и [отчёт с локальной Ollama](results/epic_external_portable_2026-11-29/live.json). Открыты проверки Legendary L01 и L02.
+
 ## Оценка и сводка
 
 ```sh
