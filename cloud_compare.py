@@ -20,7 +20,7 @@ from uuid import uuid4
 
 from check import _new_journal_rows, evaluate
 from epic_check import _metric, _validate_suite, ensure_context
-from kino import INSTRUCTIONS, Selection, _complete, _log
+from kino import INSTRUCTIONS, Selection, _complete, _log, _validate_reasoning_effort
 from show import summarize
 
 
@@ -36,10 +36,11 @@ def _response_format():
         "name": Selection.__name__, "strict": True, "schema": Selection.model_json_schema()}}
 
 
-def _request(model, query, films, limit):
+def _request(model, query, films, limit, *, reasoning_effort="none"):
+    _validate_reasoning_effort(reasoning_effort)
     return {"model": model, "messages": full_messages(query, films),
             "response_format": _response_format(), "max_completion_tokens": limit,
-            "reasoning_effort": "none"}
+            "reasoning_effort": reasoning_effort}
 
 
 def _sha(text):
@@ -72,8 +73,11 @@ def _validate_profile(profile):
     text_fields = ("model", "encoding", "model_source", "pricing_source", "checked_on")
     integer_fields = ("context_window", "max_completion_tokens", "framing_tokens", "safety_tokens")
     rates = ("input_usd_per_million", "output_usd_per_million")
-    if not isinstance(profile, dict) or set(profile) != set(text_fields + integer_fields + rates):
-        raise ValueError("Профиль должен содержать только обязательные поля модели и тарифа.")
+    required = set(text_fields + integer_fields + rates)
+    if (not isinstance(profile, dict) or not required <= set(profile)
+            or set(profile) - required - {"reasoning_effort"}):
+        raise ValueError("В профиле должны быть обязательные поля и только разрешённые настройки.")
+    _validate_reasoning_effort(profile.get("reasoning_effort", "none"))
     for field in text_fields:
         if not isinstance(profile[field], str) or not profile[field].strip():
             raise ValueError("В профиле есть пустое или некорректное текстовое поле.")
@@ -133,7 +137,8 @@ def plan_full_catalog(films, queries, profile, tokenizer, runs=1):
     schema_tokens = _count(tokenizer, json.dumps(_response_format(), ensure_ascii=False))
     results = []
     for item in queries:
-        request = _request(profile["model"], item["query"], films, profile["max_completion_tokens"])
+        request = _request(profile["model"], item["query"], films, profile["max_completion_tokens"],
+                           reasoning_effort=profile.get("reasoning_effort", "none"))
         size = sum(_count(tokenizer, message[field]) for message in request["messages"]
                    for field in ("role", "content"))
         size += schema_tokens + profile["framing_tokens"] + profile["safety_tokens"]
@@ -195,8 +200,9 @@ def authorize_plan(plan, budget_usd, approved=False):
         raise ValueError("Бюджет должен быть положительным и покрывать потолок плана.")
 
 
-def pick_full(client, model, query, films, *, max_completion_tokens=2000):
+def pick_full(client, model, query, films, *, max_completion_tokens=2000, reasoning_effort="none"):
     """Один выбор по всему каталогу, с теми же проверками и исходами Common."""
+    _validate_reasoning_effort(reasoning_effort)
     _positive_int(max_completion_tokens)
     catalog = {film["id"]: film for film in films}
     request = (f"<каталог>{json.dumps([film['id'] for film in films], ensure_ascii=False)}</каталог>\n"
@@ -205,11 +211,12 @@ def pick_full(client, model, query, films, *, max_completion_tokens=2000):
     request_id = uuid4().hex
     started = time.perf_counter()
     completion, error = _complete(client, model, messages, Selection,
-                                  max_completion_tokens=max_completion_tokens)
+                                  max_completion_tokens=max_completion_tokens, reasoning_effort=reasoning_effort)
 
     def finish(outcome, message, ids=None, rejected=None):
         _log(model, request, outcome, started, completion, rejected or [],
-             provider=getattr(client, "kino_provider", None), request_id=request_id, mode="full_catalog")
+             provider=getattr(client, "kino_provider", None), request_id=request_id, mode="full_catalog",
+             reasoning_effort=reasoning_effort)
         print(message)
         return outcome, ids if ids is not None else []
 
@@ -232,7 +239,7 @@ def pick_full(client, model, query, films, *, max_completion_tokens=2000):
     return finish("ok", "\n\n".join(lines), ids=ids)
 
 
-def _full_trace(rows, model, query, outcome, film_ids):
+def _full_trace(rows, model, query, outcome, film_ids, *, reasoning_effort="none"):
     matching = [row for row in rows if row.get("step") == "choice"
                 and row.get("mode") == "full_catalog" and row.get("model") == model]
     if len(matching) != 1:
@@ -241,6 +248,8 @@ def _full_trace(rows, model, query, outcome, film_ids):
     if (not isinstance(row.get("request_id"), str) or not row["request_id"].strip()
             or row.get("outcome") != outcome):
         raise ValueError("Исход или request_id журнала не соответствует попытке.")
+    if row.get("reasoning_effort", "none") != reasoning_effort:
+        raise ValueError("reasoning_effort журнала не соответствует плану.")
     request = (f"<каталог>{json.dumps(film_ids, ensure_ascii=False)}</каталог>\n"
                f"<запрос>{query}</запрос>")
     if row.get("request") != request:
@@ -264,15 +273,20 @@ def run_full(client, model, films, queries, plan, *, budget_usd, approved=False,
     known = _validate_suite(films, queries, runs)
     authorize_plan(plan, budget_usd, approved)
     profile = plan["profile"]
+    effort = profile.get("reasoning_effort", "none")
     if (model != plan["model"] or runs != plan["runs"] or len(queries) != plan["cases"]
             or _sha(json.dumps(films, ensure_ascii=False)) != plan["catalog_payload_sha256"]
             or _fingerprint(queries) != plan["queries_payload_sha256"]):
         raise ValueError("Входы прогона не совпадают с согласованным планом.")
     for item, row in zip(queries, plan["results"]):
         if (item["query"] != row["query"] or row["request_sha256"] != _fingerprint(
-                _request(model, item["query"], films, profile["max_completion_tokens"]))):
+                _request(model, item["query"], films, profile["max_completion_tokens"], reasoning_effort=effort))):
             raise ValueError("Промпт или лимит запроса изменились после подготовки плана.")
 
+    pick_options = {"max_completion_tokens": profile["max_completion_tokens"]}
+    # Сохраняем прежний вызов для none, включая старые адаптеры pick_full.
+    if effort != "none":
+        pick_options["reasoning_effort"] = effort
     started = time.perf_counter()
     results, api_rows, outcomes = [], [], Counter()
     rejected_count = 0
@@ -283,10 +297,10 @@ def run_full(client, model, films, queries, plan, *, budget_usd, approved=False,
             attempt = time.perf_counter()
             offset = journal.stat().st_size if journal.exists() else 0
             with contextlib.redirect_stdout(io.StringIO()):
-                outcome, ids = pick_full(client, model, item["query"], films,
-                                         max_completion_tokens=profile["max_completion_tokens"])
+                outcome, ids = pick_full(client, model, item["query"], films, **pick_options)
             seconds = time.perf_counter() - attempt
-            row = _full_trace(_new_journal_rows(journal, offset), model, item["query"], outcome, film_ids)
+            row = _full_trace(_new_journal_rows(journal, offset), model, item["query"], outcome, film_ids,
+                              reasoning_effort=effort)
             api_rows.append(row)
             rejected_count += sum(fid not in known for fid in row.get("rejected", []))
             outcomes[outcome] += 1

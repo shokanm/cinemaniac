@@ -122,12 +122,19 @@ exclude_genres — запрещённые жанры. Отрицания не п
  "exclude_genres": null, "must_genres": null}"""
 
 
-def _complete(client, model, messages, schema, *, max_completion_tokens=2000):
+def _validate_reasoning_effort(value):
+    if not isinstance(value, str) or value not in {"none", "minimal"}:
+        raise ValueError("reasoning_effort должен быть none или minimal.")
+    return value
+
+
+def _complete(client, model, messages, schema, *, max_completion_tokens=2000, reasoning_effort="none"):
     """Единая обработка исходов SDK для обоих шагов; журнал пишет вызывающий код."""
+    _validate_reasoning_effort(reasoning_effort)
     try:
         completion = client.chat.completions.parse(
             model=model, messages=messages, response_format=schema,
-            max_completion_tokens=max_completion_tokens, reasoning_effort="none")
+            max_completion_tokens=max_completion_tokens, reasoning_effort=reasoning_effort)
     except openai.LengthFinishReasonError as error:
         return error.completion, "length"
     except openai.ContentFilterFinishReasonError:
@@ -151,7 +158,8 @@ def _complete(client, model, messages, schema, *, max_completion_tokens=2000):
 
 
 def _log(model, request, outcome, started, completion, rejected, provider=None, step="choice",
-         request_id=None, filters=None, violations=None, mode=None, outside_candidates=None):
+         request_id=None, filters=None, violations=None, mode=None, outside_candidates=None,
+         reasoning_effort=None):
     """Одна строка на попытку. Отсутствующие usage и цена не выдумываются."""
     row = {
         "time": datetime.now(timezone.utc).isoformat(),
@@ -175,6 +183,8 @@ def _log(model, request, outcome, started, completion, rejected, provider=None, 
         row["mode"] = mode
     if outside_candidates is not None:
         row["outside_candidates"] = outside_candidates
+    if reasoning_effort is not None:
+        row["reasoning_effort"] = reasoning_effort
     if outcome == "invalid":
         row["rejected"] = rejected
     if completion is not None:
