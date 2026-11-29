@@ -1,0 +1,544 @@
+{
+  "started_at": "2026-11-29T14:09:42.243204+00:00",
+  "ended_at": "2026-11-29T14:13:02.468669+00:00",
+  "completed_suite": true,
+  "failure_type": null,
+  "attempted_calls": 30,
+  "reserved_ceiling_usd": "0.6210",
+  "reserved_before_usd": "0.28",
+  "approved_budget_usd": "1.00",
+  "observations": [
+    {
+      "number": 1,
+      "started_at": "2026-11-29T14:09:44.045466+00:00",
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpZt5nwaBWO6q1gUQzypYz3eBIK3j",
+      "finish_reason": "stop",
+      "selection": {
+        "status": "no_match",
+        "reason": "Нет мультфильмов из каталога с годом выпуска 2031.",
+        "picks": []
+      },
+      "ended_at": "2026-11-29T14:09:51.200305+00:00",
+      "seconds": 7.151681332994485
+    },
+    {
+      "number": 2,
+      "started_at": "2026-11-29T14:09:51.233550+00:00",
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpZtAmv1JDecqPcZVvNPidnAOKjNV",
+      "finish_reason": "stop",
+      "selection": {
+        "status": "no_match",
+        "reason": "Нет фильмов в каталоге с длительностью 60 минут или меньше.",
+        "picks": []
+      },
+      "ended_at": "2026-11-29T14:09:53.382161+00:00",
+      "seconds": 2.1467565829952946
+    },
+    {
+      "number": 3,
+      "started_at": "2026-11-29T14:09:53.406689+00:00",
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpZtC1VqGF6Yoq552efEuuMOL6lSL",
+      "finish_reason": "stop",
+      "selection": {
+        "status": "no_match",
+        "reason": "Нет фильмов в каталоге с исходным языком итальянский.",
+        "picks": []
+      },
+      "ended_at": "2026-11-29T14:09:55.469054+00:00",
+      "seconds": 2.057566457995563
+    },
+    {
+      "number": 4,
+      "started_at": "2026-11-29T14:09:55.500150+00:00",
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpZtEbyAqUVsD669uSQASdYh9x61s",
+      "finish_reason": "stop",
+      "selection": {
+        "status": "no_match",
+        "reason": "Нет подходящего фильма по запросу. Каталог не содержит 'Аватар 7', и не допускается подменять его.",
+        "picks": []
+      },
+      "ended_at": "2026-11-29T14:09:57.571274+00:00",
+      "seconds": 2.069245457998477
+    },
+    {
+      "number": 5,
+      "started_at": "2026-11-29T14:09:57.600504+00:00",
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpZtHhOASTLJSdisuMO4v0l12SZAl",
+      "finish_reason": "stop",
+      "selection": {
+        "status": "no_match",
+        "reason": "Каталог содержит фильмы на казахском и кыргызском языках, но не найдено семейное комедийное кино на казахском языке продолжительностью до 90 минут про события в детском лагере.",
+        "picks": []
+      },
+      "ended_at": "2026-11-29T14:10:00.283029+00:00",
+      "seconds": 2.6801909579953644
+    },
+    {
+      "number": 6,
+      "started_at": "2026-11-29T14:10:00.307882+00:00",
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpZtJPUoM0g03XRzg55ZBOKU8arkl",
+      "finish_reason": "stop",
+      "selection": {
+        "status": "no_match",
+        "reason": "Каталог не содержит фильмов на казахском языке о старике, потерявшемся в зимней степи и столкнувшемся с волками, длительностью до 110 минут и не комедийного жанра.",
+        "picks": []
+      },
+      "ended_at": "2026-11-29T14:10:02.838174+00:00",
+      "seconds": 2.5282915830030106
+    },
+    {
+      "number": 7,
+      "started_at": "2026-11-29T14:10:02.864368+00:00",
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpZtLzQIGjUyvVjdIAehmOuZKWtbj",
+      "finish_reason": "stop",
+      "selection": {
+        "status": "no_match",
+        "reason": "Подбор по запросу не найден в каталоге.",
+        "picks": []
+      },
+      "ended_at": "2026-11-29T14:10:04.753698+00:00",
+      "seconds": 1.8870233750058105
+    },
+    {
+      "number": 8,
+      "started_at": "2026-11-29T14:10:04.776061+00:00",
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpZtN75umfrXxqxtUSgD2YF8Ndhne",
+      "finish_reason": "stop",
+      "selection": {
+        "status": "no_match",
+        "reason": "В каталоге нет фильмов на персидском языке (фарси) длительностью до 100 минут.",
+        "picks": []
+      },
+      "ended_at": "2026-11-29T14:10:06.567662+00:00",
+      "seconds": 1.7895871250075288
+    },
+    {
+      "number": 9,
+      "started_at": "2026-11-29T14:10:44.048602+00:00",
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpZu18oOLgKTwbVJBLyGEIc77Ggxe",
+      "finish_reason": "stop",
+      "selection": {
+        "status": "no_match",
+        "reason": "Подходящих мультфильмов на казахском языке в указанном диапазоне 1950-1960 нет.",
+        "picks": []
+      },
+      "ended_at": "2026-11-29T14:10:46.824429+00:00",
+      "seconds": 2.771842417001608
+    },
+    {
+      "number": 10,
+      "started_at": "2026-11-29T14:10:51.233145+00:00",
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpZu8jMz2BtIFwbTjb7rNcCZ0ukOy",
+      "finish_reason": "stop",
+      "selection": {
+        "status": "no_match",
+        "reason": "Нет в каталоге подходящих фильмов под запрос.",
+        "picks": []
+      },
+      "ended_at": "2026-11-29T14:10:52.893652+00:00",
+      "seconds": 1.658846457998152
+    },
+    {
+      "number": 11,
+      "started_at": "2026-11-29T14:10:53.413187+00:00",
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpZuASqKZDhyEv57SI68q114xMUeL",
+      "finish_reason": "stop",
+      "selection": {
+        "status": "ok",
+        "reason": "",
+        "picks": [
+          {
+            "film_id": "f-015",
+            "why": "Подходит по теме судебной драмы и длительности; фильм 1957 года."
+          },
+          {
+            "film_id": "cmu-464",
+            "why": "Соответствует жанру судебной драмы; до 1960 года и менее 100 минут."
+          },
+          {
+            "film_id": "cmu-1012024",
+            "why": "Классический судебный триллер с фокусом на присяжных; до 1960 года, длительность около 90 минут."
+          }
+        ]
+      },
+      "ended_at": "2026-11-29T14:10:55.629141+00:00",
+      "seconds": 2.213279292001971
+    },
+    {
+      "number": 12,
+      "started_at": "2026-11-29T14:10:55.790987+00:00",
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpZuCQHrWzNYGrklzeRQ6wGb0RMNM",
+      "finish_reason": "stop",
+      "selection": {
+        "status": "no_match",
+        "reason": "Нет мультфильма 2015 года про эмоции девочки Райли после переезда в каталоге, удовлетворяющего условиям запроса.",
+        "picks": []
+      },
+      "ended_at": "2026-11-29T14:10:57.665757+00:00",
+      "seconds": 1.869590166999842
+    },
+    {
+      "number": 13,
+      "started_at": "2026-11-29T14:10:57.704231+00:00",
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpZuFbrvtL18UqjuBXAvo0IJaKPs0",
+      "finish_reason": "stop",
+      "selection": {
+        "status": "no_match",
+        "reason": "Нет фильмов в каталоге, удовлетворяющих всем условиям запроса: год 1982, тема ужасы/исследователи в Антарктиде, существо копирующее, длительность до 110 минут и без космического корабля.",
+        "picks": []
+      },
+      "ended_at": "2026-11-29T14:11:00.074630+00:00",
+      "seconds": 2.367360499993083
+    },
+    {
+      "number": 14,
+      "started_at": "2026-11-29T14:11:00.335685+00:00",
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpZuHnyz9hZRnr5THW1fOPvP2pxWF",
+      "finish_reason": "stop",
+      "selection": {
+        "status": "no_match",
+        "reason": "Подходящие фильмы не найдены в каталоге.",
+        "picks": []
+      },
+      "ended_at": "2026-11-29T14:11:02.097369+00:00",
+      "seconds": 1.7483840829954715
+    },
+    {
+      "number": 15,
+      "started_at": "2026-11-29T14:11:02.865741+00:00",
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpZuJBzJC09fKIy6ONHk8ryW4E89C",
+      "finish_reason": "stop",
+      "selection": {
+        "status": "no_match",
+        "reason": "Подобные песни в каталоге не найдены: запрошено комедия 1964 года на английском о генерале-комиссаре Риппере и бомбардировщиках, тема не совпадает с записями каталога.",
+        "picks": []
+      },
+      "ended_at": "2026-11-29T14:11:05.013179+00:00",
+      "seconds": 2.1407349169894587
+    },
+    {
+      "number": 16,
+      "started_at": "2026-11-29T14:11:05.036320+00:00",
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpZuM4cuJRSJpRqFU25MNm0qHV9m4",
+      "finish_reason": "stop",
+      "selection": {
+        "status": "no_match",
+        "reason": "Нет в каталоге фильмов с жанрами фантастика и ужасы, год 1957, продолжительностью до 80 минут.",
+        "picks": []
+      },
+      "ended_at": "2026-11-29T14:11:07.653782+00:00",
+      "seconds": 2.6148600000014994
+    },
+    {
+      "number": 17,
+      "started_at": "2026-11-29T14:11:44.041640+00:00",
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpZuz6t2WnnReJPiXP0JX389W1tNf",
+      "finish_reason": "stop",
+      "selection": {
+        "status": "no_match",
+        "reason": "no suitable film found in catalog for request: 1983 sci-fi thriller about student hacker David Lightman and WOPR controlling missiles, 115 min, in English, not horror.",
+        "picks": []
+      },
+      "ended_at": "2026-11-29T14:11:46.816201+00:00",
+      "seconds": 2.772966667005676
+    },
+    {
+      "number": 18,
+      "started_at": "2026-11-29T14:11:51.232242+00:00",
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpZv65P8B4eBdGBDi6KsoW06uE8jJ",
+      "finish_reason": "stop",
+      "selection": {
+        "status": "no_match",
+        "reason": "no matching film in catalog for thriller 1975 on Emity island with English language, under 130 minutes and non-sci-fi.",
+        "picks": []
+      },
+      "ended_at": "2026-11-29T14:11:53.254895+00:00",
+      "seconds": 2.021202584001003
+    },
+    {
+      "number": 19,
+      "started_at": "2026-11-29T14:11:53.404842+00:00",
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpZv9tRLDzzG3NtLLOUSp1hffHB3O",
+      "finish_reason": "stop",
+      "selection": {
+        "status": "no_match",
+        "reason": "В каталоге нет музыкального семейного мультфильма 1937 года с указанными условиями.",
+        "picks": []
+      },
+      "ended_at": "2026-11-29T14:11:55.875130+00:00",
+      "seconds": 2.468883374996949
+    },
+    {
+      "number": 20,
+      "started_at": "2026-11-29T14:11:55.885202+00:00",
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpZvAKiL8cRcd7w3FT6ptUU6unIm1",
+      "finish_reason": "stop",
+      "selection": {
+        "status": "no_match",
+        "reason": "Подходящих фильмов не найдено в каталоге: запрошенная тема отсутствует.",
+        "picks": []
+      },
+      "ended_at": "2026-11-29T14:11:57.436472+00:00",
+      "seconds": 1.5495604169991566
+    },
+    {
+      "number": 21,
+      "started_at": "2026-11-29T14:11:57.683987+00:00",
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpZvCIXavG0u8r7UojXrZ1Gp2S53A",
+      "finish_reason": "stop",
+      "selection": {
+        "status": "no_match",
+        "reason": "Подобранный фильм не найден в каталоге под заданными условиями (өгей анасы, Тремейн, Дризелла, Анастасия, 1950 год, английский язык, мультфильм, 80 минут максимум, не страшный).",
+        "picks": []
+      },
+      "ended_at": "2026-11-29T14:11:59.675824+00:00",
+      "seconds": 1.990499333012849
+    },
+    {
+      "number": 22,
+      "started_at": "2026-11-29T14:12:00.303648+00:00",
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpZvFEkT3vbfK0J9hgozhbVOOsk1q",
+      "finish_reason": "stop",
+      "selection": {
+        "status": "no_match",
+        "reason": "В каталоге нет мультфильма-мюзикла 1996 года про Квазимодо с описанием суда Фролло; единственный похожий элемент встречается в иных фильмах, но не удовлетворяет всем условиям.",
+        "picks": []
+      },
+      "ended_at": "2026-11-29T14:12:02.179505+00:00",
+      "seconds": 1.8742065409896895
+    },
+    {
+      "number": 23,
+      "started_at": "2026-11-29T14:12:02.856079+00:00",
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpZvHDWXyjvJOpHAx1eJC5uK6ICor",
+      "finish_reason": "stop",
+      "selection": {
+        "status": "no_match",
+        "reason": "Нет фильмов в каталоге, соответствующих запросу: британская фантастика 1966 года о полицейском и докторе в Лондоне 2150 с далеками.",
+        "picks": []
+      },
+      "ended_at": "2026-11-29T14:12:05.222850+00:00",
+      "seconds": 2.3651374999899417
+    },
+    {
+      "number": 24,
+      "started_at": "2026-11-29T14:12:05.231331+00:00",
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpZvKqLn7kRK89ehGcFKL91O9nNfJ",
+      "finish_reason": "stop",
+      "selection": {
+        "status": "no_match",
+        "reason": "Подборка по запросу не найдена в каталоге.",
+        "picks": []
+      },
+      "ended_at": "2026-11-29T14:12:06.882156+00:00",
+      "seconds": 1.649608541993075
+    },
+    {
+      "number": 25,
+      "started_at": "2026-11-29T14:12:44.057996+00:00",
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpZvxwPhUbN7vg6MyIDPAIBvl8Pfn",
+      "finish_reason": "stop",
+      "selection": {
+        "status": "no_match",
+        "reason": "Подборки по запросу не найдено в каталоге.",
+        "picks": []
+      },
+      "ended_at": "2026-11-29T14:12:46.413521+00:00",
+      "seconds": 2.3522764160006773
+    },
+    {
+      "number": 26,
+      "started_at": "2026-11-29T14:12:51.236062+00:00",
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpZw4IyqbzlkcDT1hT819UloLFppF",
+      "finish_reason": "stop",
+      "selection": {
+        "status": "no_match",
+        "reason": "Подходящих фильмов не найдено: задача требует драмы-триллер 2002 года с темой болезни сердца и пересадки, на английском, без фэнтези, продолжительность до 120 мин. В каталоге нет фильма, соответствующего всем условиям.",
+        "picks": []
+      },
+      "ended_at": "2026-11-29T14:12:53.372396+00:00",
+      "seconds": 2.134005291998619
+    },
+    {
+      "number": 27,
+      "started_at": "2026-11-29T14:12:53.415586+00:00",
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpZw7fEELP8bOBUiOlgn9R8Ap2pEN",
+      "finish_reason": "stop",
+      "selection": {
+        "status": "no_match",
+        "reason": "Подходящий фильм не найден: запрошено 1967 год, романтическая комедия-драма на английском языке длительностью до 110 минут; в каталоге такого фильма нет.",
+        "picks": []
+      },
+      "ended_at": "2026-11-29T14:12:56.187347+00:00",
+      "seconds": 2.766802790996735
+    },
+    {
+      "number": 28,
+      "started_at": "2026-11-29T14:12:56.199735+00:00",
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpZw9f9RGolmEFRv0xMGD7pihgMh1",
+      "finish_reason": "stop",
+      "selection": {
+        "status": "no_match",
+        "reason": "В каталоге нет романтической комедии 1937 года с такими персонажами и сюжетом.",
+        "picks": []
+      },
+      "ended_at": "2026-11-29T14:12:57.725565+00:00",
+      "seconds": 1.5238288749969797
+    },
+    {
+      "number": 29,
+      "started_at": "2026-11-29T14:12:57.753272+00:00",
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpZwAF5vIQfFAIovmrlzyrFPZ7QGD",
+      "finish_reason": "stop",
+      "selection": {
+        "status": "ok",
+        "reason": "",
+        "picks": [
+          {
+            "film_id": "cmu-054",
+            "why": "Ответ на тему научной фантастики 1950-х; не занимает больше 100 минут; не является фильмом-жутко."
+          }
+        ]
+      },
+      "ended_at": "2026-11-29T14:12:59.391628+00:00",
+      "seconds": 1.634666666999692
+    },
+    {
+      "number": 30,
+      "started_at": "2026-11-29T14:13:00.319190+00:00",
+      "requested_model": "gpt-5-nano-2025-08-07",
+      "requested_service_tier": "default",
+      "response_model": "gpt-5-nano-2025-08-07",
+      "response_service_tier": "default",
+      "completion_id": "chatcmpl-EpZwDV43z60DgDkGoyeIgzPmrg2cT",
+      "finish_reason": "stop",
+      "selection": {
+        "status": "no_match",
+        "reason": "Подходящие фильмы не найдены в каталоге под заданные критерии.",
+        "picks": []
+      },
+      "ended_at": "2026-11-29T14:13:02.446839+00:00",
+      "seconds": 2.1235882920009317
+    }
+  ],
+  "secret_values_recorded": false,
+  "stop_reason": null,
+  "seconds": 199.7057860000059,
+  "wait_seconds": 128.59433841602004
+}

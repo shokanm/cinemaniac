@@ -1,0 +1,78 @@
+{
+  "verified_at": "2026-11-29T14:13:22.417637+00:00",
+  "commit": "59203c48a2e4e4b057268c4c796644ad19f20d6d",
+  "attempts": 30,
+  "unattempted": 0,
+  "stop_reason": null,
+  "outcomes": {
+    "no_match": 28,
+    "invalid": 2
+  },
+  "expectations": {
+    "passed": 4,
+    "total": 30,
+    "rate": 0.13333333333333333
+  },
+  "passed_query_numbers": [
+    1,
+    3,
+    4,
+    9
+  ],
+  "rejected_ids": [
+    "cmu-464",
+    "cmu-054"
+  ],
+  "kazakh": {
+    "query_numbers": [
+      5,
+      6,
+      7,
+      21,
+      25
+    ],
+    "passed": 0,
+    "total": 5
+  },
+  "usage": {
+    "known_calls": 30,
+    "unknown_calls": 0,
+    "prompt_tokens": 6538314,
+    "cached_input_tokens": 6314112,
+    "completion_tokens": 1886,
+    "total_tokens": 6540200,
+    "known_reasoning_tokens": 0,
+    "unknown_reasoning_calls": 0
+  },
+  "pricing": {
+    "source": "https://developers.openai.com/api/docs/models/gpt-5-nano.md",
+    "checked_on": "2026-11-29",
+    "known_usage_uncached_estimate_usd": "0.3276701",
+    "known_usage_cache_aware_estimate_usd": "0.04353506",
+    "all_attempted_usage_known": true,
+    "invoice_verified": false
+  },
+  "budget": {
+    "limit_usd": "1.00",
+    "agreed_prior_spend_bound_usd": "0.28",
+    "this_run_reserved_ceiling_usd": "0.6210",
+    "combined_reserved_ceiling_usd": "0.9010",
+    "no_extra_attempts": true
+  },
+  "checks": {
+    "expectations_recomputed": true,
+    "unique_request_ids": true,
+    "accepted_ids_valid_and_atomic": true,
+    "response_model_and_default_tier": true,
+    "usage_and_tariff_recomputed": true,
+    "previous_files_unchanged": 104,
+    "no_api_calls_by_verifier": true
+  },
+  "artifact_sha256": {
+    "calls.jsonl": "730bbc5df65cd3e965fe648cc5776381b7e2020eebcd00ee865fe7642e576319",
+    "full_catalog.json": "51117480c8915076da3ec1b22217e9fd94f55c885da64901c222d6b315029fcb",
+    "comparison.json": "e15e9bdfcdb3376f561a2434655e27e0f9452d8bce4b0bf1531e90aedf16bb54",
+    "execution.json": "20468401c770a770660a32bf7d6133f51717874182cabafff5091ac5af991d06",
+    "run_manifest.json": "b161551da5d50dc813341ddbe876d58b2ba7f46ef42e8ed80f73412b969f8499"
+  }
+}

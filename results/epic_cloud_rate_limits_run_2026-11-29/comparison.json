@@ -1,0 +1,115 @@
+{
+  "inputs": {
+    "catalog": {
+      "path": "/Users/shokanmustafa/Documents/NFACTORIAL courses/AI Engineer/Course materials/cinemaniac/films_big.json",
+      "sha256": "5bfc357d6fc74469678ad4655efdc6b5074abc2f0bfddba752fa01b15f247fc2"
+    },
+    "queries": {
+      "path": "/Users/shokanmustafa/Documents/NFACTORIAL courses/AI Engineer/Course materials/cinemaniac/queries_epic.json",
+      "sha256": "7f6c9698530b8b4b6e2ebfdd32c946285c17643a05bfc96a210ddbe739d62f19"
+    }
+  },
+  "runs": 1,
+  "cases": 30,
+  "total": 30,
+  "note": "Модели и способы передачи каталога различаются; эффект одного отбора не изолирован.",
+  "local": {
+    "model": "qwen3.5:4b",
+    "seconds": 215.06928945799882,
+    "api": {
+      "calls": 30,
+      "requests": 30,
+      "steps": {
+        "choice": 30
+      },
+      "outcomes": {
+        "no_match": 7,
+        "ok": 23
+      },
+      "tokens": {
+        "prompt_tokens": {
+          "known_total": 174639,
+          "unknown_calls": 0
+        },
+        "completion_tokens": {
+          "known_total": 2427,
+          "unknown_calls": 0
+        },
+        "total_tokens": {
+          "known_total": 177066,
+          "unknown_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_total": 0,
+          "unknown_calls": 30
+        }
+      },
+      "seconds": {
+        "known_total": 210.656,
+        "unknown_calls": 0
+      },
+      "usd": {
+        "known_total": 0.0,
+        "unknown_calls": 0
+      }
+    },
+    "expectations": {
+      "passed": 26,
+      "total": 30,
+      "rate": 0.8666666666666667
+    },
+    "retrieval": {
+      "passed": 23,
+      "total": 26,
+      "rate": 0.8846153846153846
+    }
+  },
+  "cloud": {
+    "model": "gpt-5-nano-2025-08-07",
+    "seconds": 198.4330823749915,
+    "api": {
+      "calls": 30,
+      "requests": 30,
+      "steps": {
+        "choice": 30
+      },
+      "outcomes": {
+        "no_match": 28,
+        "invalid": 2
+      },
+      "tokens": {
+        "prompt_tokens": {
+          "known_total": 6538314,
+          "unknown_calls": 0
+        },
+        "completion_tokens": {
+          "known_total": 1886,
+          "unknown_calls": 0
+        },
+        "total_tokens": {
+          "known_total": 6540200,
+          "unknown_calls": 0
+        },
+        "reasoning_tokens": {
+          "known_total": 0,
+          "unknown_calls": 0
+        }
+      },
+      "seconds": {
+        "known_total": 69.09899999999999,
+        "unknown_calls": 0
+      },
+      "usd": {
+        "known_total": 0,
+        "unknown_calls": 30
+      }
+    },
+    "expectations": {
+      "passed": 4,
+      "total": 30,
+      "rate": 0.13333333333333333
+    },
+    "retrieval": null,
+    "estimated_usage_usd": "0.3276701"
+  }
+}
