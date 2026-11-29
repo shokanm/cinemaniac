@@ -122,12 +122,12 @@ exclude_genres — запрещённые жанры. Отрицания не п
  "exclude_genres": null, "must_genres": null}"""
 
 
-def _complete(client, model, messages, schema):
+def _complete(client, model, messages, schema, *, max_completion_tokens=2000):
     """Единая обработка исходов SDK для обоих шагов; журнал пишет вызывающий код."""
     try:
         completion = client.chat.completions.parse(
             model=model, messages=messages, response_format=schema,
-            max_completion_tokens=2000, reasoning_effort="none")
+            max_completion_tokens=max_completion_tokens, reasoning_effort="none")
     except openai.LengthFinishReasonError as error:
         return error.completion, "length"
     except openai.ContentFilterFinishReasonError:
