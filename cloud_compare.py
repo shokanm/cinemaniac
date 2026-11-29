@@ -18,6 +18,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from uuid import uuid4
 
+import api_limits
 from check import _new_journal_rows, evaluate
 from epic_check import _metric, _validate_suite, ensure_context
 from kino import INSTRUCTIONS, Selection, _complete, _log, _validate_reasoning_effort
@@ -191,13 +192,17 @@ def _validate_plan(plan):
         raise ValueError("Неполный или некорректный план.") from error
 
 
-def authorize_plan(plan, budget_usd, approved=False):
+def authorize_plan(plan, budget_usd, approved=False, *, reserved_before_usd="0"):
     if approved is not True:
         raise PermissionError("Нужно отдельное согласование конкретного плана и бюджета.")
     _validate_plan(plan)
     budget = _money(budget_usd)
-    if budget <= 0 or budget < _money(plan["ceiling_usd"]):
-        raise ValueError("Бюджет должен быть положительным и покрывать потолок плана.")
+    reserved, ceiling = _money(reserved_before_usd), _money(plan["ceiling_usd"])
+    with localcontext() as context:
+        context.prec = max(28, sum(len(value.as_tuple().digits) + abs(value.as_tuple().exponent)
+                                   for value in (budget, reserved, ceiling)) + 10)
+        if budget <= 0 or budget < reserved + ceiling:
+            raise ValueError("Бюджет должен покрывать прежний резерв и потолок нового плана.")
 
 
 def pick_full(client, model, query, films, *, max_completion_tokens=2000, reasoning_effort="none"):
@@ -210,13 +215,15 @@ def pick_full(client, model, query, films, *, max_completion_tokens=2000, reason
     messages = full_messages(query, films)
     request_id = uuid4().hex
     started = time.perf_counter()
+    api_error = {}
     completion, error = _complete(client, model, messages, Selection,
-                                  max_completion_tokens=max_completion_tokens, reasoning_effort=reasoning_effort)
+                                  max_completion_tokens=max_completion_tokens, reasoning_effort=reasoning_effort,
+                                  error_metadata=api_error)
 
     def finish(outcome, message, ids=None, rejected=None):
         _log(model, request, outcome, started, completion, rejected or [],
              provider=getattr(client, "kino_provider", None), request_id=request_id, mode="full_catalog",
-             reasoning_effort=reasoning_effort)
+             reasoning_effort=reasoning_effort, api_error=api_error)
         print(message)
         return outcome, ids if ids is not None else []
 
@@ -258,6 +265,8 @@ def _full_trace(rows, model, query, outcome, film_ids, *, reasoning_effort="none
 
 
 def _usage_cost(rows, profile):
+    if not rows:
+        return None
     prompt, completion = 0, 0
     for row in rows:
         usage = row.get("usage")
@@ -269,19 +278,25 @@ def _usage_cost(rows, profile):
     return str(_cost(prompt, completion, profile))
 
 
-def run_full(client, model, films, queries, plan, *, budget_usd, approved=False, runs=1):
+def run_full(client, model, films, queries, plan, *, budget_usd, approved=False, runs=1,
+             limiter=None, reserved_before_usd="0"):
     known = _validate_suite(films, queries, runs)
-    authorize_plan(plan, budget_usd, approved)
+    authorize_plan(plan, budget_usd, approved, reserved_before_usd=reserved_before_usd)
     profile = plan["profile"]
     effort = profile.get("reasoning_effort", "none")
     if (model != plan["model"] or runs != plan["runs"] or len(queries) != plan["cases"]
             or _sha(json.dumps(films, ensure_ascii=False)) != plan["catalog_payload_sha256"]
             or _fingerprint(queries) != plan["queries_payload_sha256"]):
         raise ValueError("Входы прогона не совпадают с согласованным планом.")
+    token_reserves = []
     for item, row in zip(queries, plan["results"]):
         if (item["query"] != row["query"] or row["request_sha256"] != _fingerprint(
                 _request(model, item["query"], films, profile["max_completion_tokens"], reasoning_effort=effort))):
             raise ValueError("Промпт или лимит запроса изменились после подготовки плана.")
+        tokens = row["input_tokens_estimate"] + profile["max_completion_tokens"]
+        if limiter is not None and tokens > limiter.tpm:
+            raise ValueError("Запрос из плана превышает TPM; прогон не начат.")
+        token_reserves.append(tokens)
 
     pick_options = {"max_completion_tokens": profile["max_completion_tokens"]}
     # Сохраняем прежний вызов для none, включая старые адаптеры pick_full.
@@ -290,10 +305,23 @@ def run_full(client, model, films, queries, plan, *, budget_usd, approved=False,
     started = time.perf_counter()
     results, api_rows, outcomes = [], [], Counter()
     rejected_count = 0
+    stop_reason = None
+    waited_before = limiter.waited_seconds if limiter is not None else 0
     journal = Path("calls.jsonl")
     film_ids = [film["id"] for film in films]
     for run in range(1, runs + 1):
-        for item in queries:
+        for index, item in enumerate(queries):
+            if stop_reason is None and limiter is not None:
+                try:
+                    limiter.acquire(token_reserves[index])
+                except api_limits.LimitWaitExceeded:
+                    stop_reason = "wait_limit"
+            if stop_reason is not None:
+                outcomes["not_attempted"] += 1
+                results.append({"query": item["query"], "run": run, "expect": item["expect"],
+                                "outcome": "not_attempted", "ids": [], "passed": False,
+                                "seconds": 0, "api_attempted": False})
+                continue
             attempt = time.perf_counter()
             offset = journal.stat().st_size if journal.exists() else 0
             with contextlib.redirect_stdout(io.StringIO()):
@@ -306,14 +334,32 @@ def run_full(client, model, films, queries, plan, *, budget_usd, approved=False,
             outcomes[outcome] += 1
             results.append({"query": item["query"], "run": run, "expect": item["expect"],
                             "outcome": outcome, "ids": ids,
-                            "passed": evaluate(outcome, ids, item["expect"]), "seconds": seconds})
-    return {"mode": "full_catalog", "model": model, "runs": runs, "cases": len(queries),
+                            "passed": evaluate(outcome, ids, item["expect"]), "seconds": seconds,
+                            "api_attempted": True})
+            if outcome == "error_429":
+                details = row.get("api_error") or {}
+                kind = details.get("kind", "unknown")
+                if kind == "rate_limit" and limiter is not None:
+                    delays = [details[field] for field in (
+                        "retry_after_seconds", "reset_requests_seconds", "reset_tokens_seconds",
+                        "reset_project_tokens_seconds") if field in details]
+                    limiter.defer(max(delays, default=60))
+                else:
+                    stop_reason = {"quota": "quota", "rate_limit": "rate_limit"}.get(kind, "unknown_429")
+    report = {"mode": "full_catalog", "model": model, "runs": runs, "cases": len(queries),
             "total": len(results), "seconds": time.perf_counter() - started,
+            "attempted": len(api_rows), "unattempted": len(results) - len(api_rows), "stop_reason": stop_reason,
+            "budget_usd": str(_money(budget_usd)), "reserved_before_usd": str(_money(reserved_before_usd)),
             "outcomes": dict(outcomes),
             "errors": sum(count for outcome, count in outcomes.items() if outcome not in {"ok", "no_match"}),
             "expectations": _metric(row["passed"] for row in results),
             "rejected_ids": rejected_count, "api": summarize(api_rows),
             "estimated_usage_usd": _usage_cost(api_rows, profile), "results": results, "plan": deepcopy(plan)}
+    if limiter is not None:
+        report["rate_limits"] = {"rpm": limiter.rpm, "tpm": limiter.tpm,
+                                 "max_wait_seconds": limiter.max_wait_seconds,
+                                 "wait_seconds": limiter.waited_seconds - waited_before}
+    return report
 
 
 def _report_signature(report, mode):

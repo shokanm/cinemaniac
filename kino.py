@@ -11,6 +11,7 @@ from uuid import uuid4
 import openai
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError, create_model, model_validator
 
+import api_limits
 from config import create_client, load_settings
 
 
@@ -128,8 +129,11 @@ def _validate_reasoning_effort(value):
     return value
 
 
-def _complete(client, model, messages, schema, *, max_completion_tokens=2000, reasoning_effort="none"):
+def _complete(client, model, messages, schema, *, max_completion_tokens=2000, reasoning_effort="none",
+              error_metadata=None):
     """Единая обработка исходов SDK для обоих шагов; журнал пишет вызывающий код."""
+    if error_metadata is not None:
+        error_metadata.clear()
     _validate_reasoning_effort(reasoning_effort)
     try:
         completion = client.chat.completions.parse(
@@ -142,6 +146,8 @@ def _complete(client, model, messages, schema, *, max_completion_tokens=2000, re
     except openai.APIConnectionError:
         return None, "no_connection"
     except openai.APIStatusError as error:
+        if error_metadata is not None:
+            error_metadata.update(api_limits.error_metadata(error))
         return None, f"error_{error.status_code}"
     except (ValidationError, json.JSONDecodeError):
         return None, "invalid"
@@ -159,7 +165,7 @@ def _complete(client, model, messages, schema, *, max_completion_tokens=2000, re
 
 def _log(model, request, outcome, started, completion, rejected, provider=None, step="choice",
          request_id=None, filters=None, violations=None, mode=None, outside_candidates=None,
-         reasoning_effort=None):
+         reasoning_effort=None, api_error=None):
     """Одна строка на попытку. Отсутствующие usage и цена не выдумываются."""
     row = {
         "time": datetime.now(timezone.utc).isoformat(),
@@ -185,6 +191,8 @@ def _log(model, request, outcome, started, completion, rejected, provider=None, 
         row["outside_candidates"] = outside_candidates
     if reasoning_effort is not None:
         row["reasoning_effort"] = reasoning_effort
+    if api_error:
+        row["api_error"] = api_error
     if outcome == "invalid":
         row["rejected"] = rejected
     if completion is not None:
