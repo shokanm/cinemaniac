@@ -55,6 +55,19 @@ class Selection(BaseModel):
     picks: list[Pick]
 
 
+class DialogueSelection(Selection):
+    status: Literal["ok", "no_match", "clarify"]
+
+
+DIALOGUE_INSTRUCTIONS = INSTRUCTIONS + """
+Если пользователь ещё не указал ни одного пожелания (например, «хочу кино»),
+верни status clarify, один краткий уточняющий вопрос в reason и пустой picks.
+Если запрос уже содержит жанр, тему или ограничение, подбирай фильм.
+Ответ на предыдущий вопрос уточняет первоначальные пожелания.
+Если понятные пожелания не подходят ни одному фильму, верни no_match.
+"""
+
+
 class Filters(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid")
 
@@ -209,6 +222,13 @@ def pick(client, model, query, films):
     Каталог ожидается корректным: ID уникальны, обязательные поля присутствуют.
     Проверка файла каталога относится к его загрузке, вне этой функции.
     """
+    outcome, ids, message = recommend(client, model, query, films)
+    print(message)
+    return outcome, ids
+
+
+def recommend(client, model, query, films):
+    """Возвращает исход, проверенные ID и текст для CLI или Telegram."""
     request_id = uuid4().hex
     provider = getattr(client, "kino_provider", None)
     catalog = {film["id"]: film for film in films}
@@ -229,8 +249,7 @@ def pick(client, model, query, films):
     _log(model, filter_request, error or "ok", started, completion, [], provider=provider,
          step="filters", request_id=request_id, filters=filters.model_dump() if filters else None)
     if error:
-        print(f"Не удалось разобрать условия запроса: {error}.")
-        return error, []
+        return error, [], f"Не удалось разобрать условия запроса: {error}."
 
     started = time.perf_counter()
     data = (f"<каталог>{json.dumps(candidates, ensure_ascii=False)}</каталог>\n"
@@ -242,12 +261,10 @@ def pick(client, model, query, films):
         _log(model, request, outcome, started, completion, rejected or [],
              provider=provider, request_id=request_id, filters=filters.model_dump(),
              violations=violations or [])
-        if message:
-            print(message)
-        return outcome, ids if ids is not None else []
+        return outcome, ids if ids is not None else [], message
 
     completion, error = _complete(client, model, [
-        {"role": "system", "content": INSTRUCTIONS}, {"role": "user", "content": data}], Selection)
+        {"role": "system", "content": DIALOGUE_INSTRUCTIONS}, {"role": "user", "content": data}], DialogueSelection)
     if error:
         return finish(error, f"Не удалось получить рекомендации: {error}.")
     selection = completion.choices[0].message.parsed
@@ -257,10 +274,15 @@ def pick(client, model, query, films):
     violations = [fid for fid in ids if fid in catalog and not matches_filters(catalog[fid], filters)]
     if (rejected or violations or len(ids) != len(set(ids)) or len(ids) > 3
             or (selection.status == "ok" and not ids)
-            or (selection.status == "no_match" and ids)):
+            or (selection.status != "ok" and ids)):
         return finish("invalid", "Ответ модели отклонён проверкой каталога и выдачи.",
                       rejected=rejected, violations=violations)
 
+    if selection.status == "clarify":
+        question = selection.reason.strip()
+        if len(question) < 3 or question.count("?") != 1 or not question.endswith("?") or "\n" in question:
+            question = "Какой жанр или настроение вам хочется сегодня?"
+        return finish("clarify", question)
     if selection.status == "no_match":
         return finish("no_match", f"Подходящих фильмов в каталоге нет. {selection.reason}")
 
@@ -329,7 +351,7 @@ def main(argv=None) -> int:
         outcome, _ = pick(client, settings.model, args.query, films)
     finally:
         client.close()
-    return 0 if outcome in {"ok", "no_match"} else 1
+    return 0 if outcome in {"ok", "no_match", "clarify"} else 1
 
 
 def candidates(query, films, k=30):
