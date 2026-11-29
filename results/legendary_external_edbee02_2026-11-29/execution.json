@@ -1,0 +1,82 @@
+{
+  "started_at": "2026-11-29T15:26:52.086238+00:00",
+  "commit": "edbee0220b5b8e130993ea3715d60b2db5303022",
+  "seed": 875227,
+  "checker_sha256": {
+    "check/kino_check.py": "658efbb0437ce4ebf3901ee3946d2a08aee5cf05e51a4ee0316cd1ed83251a31",
+    "check/kino_probe.py": "bf4661e2291655d87618bcde039998f0d57c5b788904c0216893d4a42fe7df5f"
+  },
+  "environment_policy": {
+    "api_key": "fake",
+    "default_api_url": "http://127.0.0.1:9/v1",
+    "live_url": "http://127.0.0.1:11434/v1",
+    "live_model": "qwen3.5:4b",
+    "uv_offline": false,
+    "model_downloads_disabled": true,
+    "temporary_files_inside_project": true
+  },
+  "runs": [
+    {
+      "mode": "ordinary",
+      "started_at": "2026-11-29T15:26:52.094331+00:00",
+      "command": [
+        "/Users/shokanmustafa/Documents/NFACTORIAL courses/AI Engineer/Course materials/cinemaniac/.venv/bin/python",
+        "-I",
+        "/Users/shokanmustafa/Documents/NFACTORIAL courses/AI Engineer/Course materials/cinemaniac/check/kino_check.py",
+        "/Users/shokanmustafa/Documents/NFACTORIAL courses/AI Engineer/Course materials/cinemaniac",
+        "--seed",
+        "875227",
+        "--json",
+        "/Users/shokanmustafa/Documents/NFACTORIAL courses/AI Engineer/Course materials/cinemaniac/results/legendary_external_edbee02_2026-11-29/ordinary.json"
+      ],
+      "ended_at": "2026-11-29T15:26:58.411274+00:00",
+      "returncode": 0,
+      "failed": {
+        "S": [],
+        "R": [],
+        "E": [],
+        "V": [],
+        "L": []
+      },
+      "epic_checks_not_run": [],
+      "pytest": {
+        "ok": true,
+        "note": "прошло 584"
+      }
+    },
+    {
+      "mode": "live",
+      "started_at": "2026-11-29T15:26:58.411898+00:00",
+      "command": [
+        "/Users/shokanmustafa/Documents/NFACTORIAL courses/AI Engineer/Course materials/cinemaniac/.venv/bin/python",
+        "-I",
+        "/Users/shokanmustafa/Documents/NFACTORIAL courses/AI Engineer/Course materials/cinemaniac/check/kino_check.py",
+        "/Users/shokanmustafa/Documents/NFACTORIAL courses/AI Engineer/Course materials/cinemaniac",
+        "--seed",
+        "875227",
+        "--json",
+        "/Users/shokanmustafa/Documents/NFACTORIAL courses/AI Engineer/Course materials/cinemaniac/results/legendary_external_edbee02_2026-11-29/live.json",
+        "--live",
+        "--live-url",
+        "http://127.0.0.1:11434/v1",
+        "--live-model",
+        "qwen3.5:4b"
+      ],
+      "ended_at": "2026-11-29T15:27:27.217378+00:00",
+      "returncode": 0,
+      "failed": {
+        "S": [],
+        "R": [],
+        "E": [],
+        "V": [],
+        "L": []
+      },
+      "epic_checks_not_run": [],
+      "pytest": {
+        "ok": true,
+        "note": "прошло 584"
+      }
+    }
+  ],
+  "ended_at": "2026-11-29T15:27:27.218083+00:00"
+}
