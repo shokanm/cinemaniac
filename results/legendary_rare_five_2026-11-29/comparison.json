@@ -1,0 +1,60 @@
+{
+  "tested_commit": "bd0891a88f1dd3465ade8db6cb73c19e8a03daea",
+  "model": "qwen3.5:4b",
+  "endpoint": "http://127.0.0.1:11434/v1",
+  "cases_per_run": 30,
+  "passes_per_run": [
+    27,
+    23,
+    26,
+    27,
+    23
+  ],
+  "passed_in_first": 27,
+  "passed_in_all_five": 13,
+  "first_only_vs_all_five": [
+    1,
+    2,
+    3,
+    4,
+    12,
+    15,
+    19,
+    21,
+    22,
+    25,
+    26,
+    27,
+    29,
+    30
+  ],
+  "passed_in_all_five_query_numbers": [
+    5,
+    9,
+    10,
+    11,
+    13,
+    14,
+    16,
+    17,
+    18,
+    20,
+    23,
+    24,
+    28
+  ],
+  "outcomes": {
+    "no_match": 28,
+    "ok": 110,
+    "clarify": 10,
+    "invalid": 2
+  },
+  "api_calls": 299,
+  "local_api_fee_usd": 0,
+  "sha256": {
+    "queries.json": "3b13ab77289635930894ce82e3fef866a2efde0584e90b3c17e87e52dd8aacd0",
+    "films.json": "23b98a65b9bfd6406a66b2977461a0771b3e980d584dbd457ea93996dde8fb6b",
+    "calls.jsonl": "91ee9d2ed5e6400c92393cce11e9889188359f164976dc31523f43c51eab1852",
+    "evaluation.json": "be8913d1bd5f639cef30e945edc28fe26b3089fc8fc5aad05e3e8b0de44135bf"
+  }
+}
