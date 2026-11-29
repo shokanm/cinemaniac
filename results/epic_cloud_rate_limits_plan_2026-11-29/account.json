@@ -1,0 +1,41 @@
+{
+  "source": "User-provided screenshots, 2026-11-29",
+  "organization_label_visible": "Personal",
+  "usage_tier_visible": "Build",
+  "rate_limits": {
+    "model_label": "gpt-5-nano",
+    "rpm": 5000,
+    "tpm": 2000000,
+    "scope": "organization",
+    "separate_project_limits_verified": false,
+    "batch_background_queue_limit_visible": 20000000,
+    "batch_background_queue_limit_used_for_synchronous_run": false
+  },
+  "spend": {
+    "organization_displayed_usd": "0.27",
+    "display_precision_usd": "0.01",
+    "organization_configured_limit_usd": "100.00",
+    "configured_limit_enforced": false,
+    "exact_first_run_cost_verified": false,
+    "invoice_verified": false,
+    "exact_reporting_period_not_visible": true,
+    "proposed_prior_spend_bound_usd": "0.28",
+    "rounding_margin_usd": "0.01",
+    "basis": "Use the entire displayed organization spend plus one cent, including unrelated reported usage. This is a proposed account-based bound, not a per-run invoice.",
+    "condition": "Same organization as the API key, and displayed spend includes the earlier run; any unreported/additional activity must be accounted for before execution.",
+    "historical_prior_run_reservation_usd": "0.6210",
+    "historical_records_or_reservation_not_rewritten": true
+  },
+  "evidence": [
+    {
+      "file": "evidence/organization_spend.png",
+      "sha256": "3fd44539e2ccd52460c3afa67533142482711fd6e67289b2683e01a82423f7b8",
+      "original_filename": "Screenshot 2026-11-29 at 12.17.43.png"
+    },
+    {
+      "file": "evidence/model_rate_limits.png",
+      "sha256": "0ec6c2b0dbd641c1b75bf5e213401c741eddbf8867035fbb2da083806405d325",
+      "original_filename": "Screenshot 2026-11-29 at 12.17.50.png"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "verified_at": "2026-11-29T07:22:09.789985+00:00",
+  "kind": "local_plan_verification_not_model_evaluation",
+  "model_calls": 0,
+  "same_profile_and_plan_bytes_as_previous_preparation": true,
+  "actual_tokenizer_recomputation_matches_previous_plan": true,
+  "all_30_request_fingerprints_match": true,
+  "evidence_hashes_valid": true,
+  "simulated_rolling_rpm_tpm_within_limits": true,
+  "prior_files_unchanged_before_document_update": 97,
+  "separate_paid_approval_required": true,
+  "exact_prior_run_cost_or_invoice_verified": false,
+  "separate_project_rate_limits_verified": false,
+  "budget_status": "Proposal conditional on account spend covering the prior run, not an invoice or authorization.",
+  "artifact_sha256": {
+    "account.json": "20c9c64e169d00e2a71073e91baa3cb63c75f260e0a5922b5ead1580af7afd2f",
+    "evidence/model_rate_limits.png": "0ec6c2b0dbd641c1b75bf5e213401c741eddbf8867035fbb2da083806405d325",
+    "evidence/organization_spend.png": "3fd44539e2ccd52460c3afa67533142482711fd6e67289b2683e01a82423f7b8",
+    "plan.json": "ed748637f81719bb6173831082eafc904934955735747e5549c6f7917929d0d2",
+    "preparation.json": "cb42da350ff85005c3e567a08bcc46a07003bccabba2942e0e5db144c3f4274c",
+    "profile.json": "8796e0ff349b05fbf614d8b40d85ae9d04eb479ad043f682bda5dd420d8ea968"
+  }
+}

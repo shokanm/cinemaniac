@@ -1,0 +1,14 @@
+{
+  "model": "gpt-5-nano-2025-08-07",
+  "encoding": "o200k_base",
+  "context_window": 400000,
+  "max_completion_tokens": 2000,
+  "reasoning_effort": "minimal",
+  "input_usd_per_million": "0.05",
+  "output_usd_per_million": "0.40",
+  "model_source": "https://developers.openai.com/api/docs/models/gpt-5-nano.md",
+  "pricing_source": "https://developers.openai.com/api/docs/pricing.md",
+  "checked_on": "2026-11-29",
+  "framing_tokens": 64,
+  "safety_tokens": 8192
+}

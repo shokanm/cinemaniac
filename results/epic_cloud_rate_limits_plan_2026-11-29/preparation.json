@@ -1,0 +1,149 @@
+{
+  "prepared_at": "2026-11-29T07:20:25.145375+00:00",
+  "commit": "1ec30071ab58ca59828ae2a484ddebddef170bce",
+  "status": "prepared_for_review_no_paid_calls",
+  "inputs": {
+    "catalog": {
+      "path": "/Users/shokanmustafa/Documents/NFACTORIAL courses/AI Engineer/Course materials/cinemaniac/films_big.json",
+      "sha256": "5bfc357d6fc74469678ad4655efdc6b5074abc2f0bfddba752fa01b15f247fc2"
+    },
+    "queries": {
+      "path": "/Users/shokanmustafa/Documents/NFACTORIAL courses/AI Engineer/Course materials/cinemaniac/queries_epic.json",
+      "sha256": "7f6c9698530b8b4b6e2ebfdd32c946285c17643a05bfc96a210ddbe739d62f19"
+    }
+  },
+  "reused_plan": {
+    "path": "/Users/shokanmustafa/Documents/NFACTORIAL courses/AI Engineer/Course materials/cinemaniac/results/epic_cloud_minimal_plan_2026-11-29/plan.json",
+    "sha256": "ed748637f81719bb6173831082eafc904934955735747e5549c6f7917929d0d2",
+    "recomputed_with_real_tokenizer": true,
+    "matches_all_30_request_fingerprints": true
+  },
+  "tokenizer": {
+    "package": "tiktoken",
+    "version": "0.14.0",
+    "encoding": "o200k_base",
+    "mapping_source": "https://github.com/openai/tiktoken/blob/0.14.0/tiktoken/model.py",
+    "mapping_sha256": "600f26902d1cf6a1a5f54e37be988b3e0d911f1ff17ba7060bb361f9b5295521",
+    "vocabulary_url": "https://openaipublic.blob.core.windows.net/encodings/o200k_base.tiktoken",
+    "vocabulary_sha256": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d",
+    "vocabulary_bytes": 3613922,
+    "vocabulary_verified": true,
+    "cache_directory": ".cache/tiktoken",
+    "environment": "Temporary uv --with overlay; base environment, pyproject.toml and uv.lock unchanged."
+  },
+  "sources_rechecked_on": "2026-11-29",
+  "sources": {
+    "model_and_rates": "https://developers.openai.com/api/docs/models/gpt-5-nano.md",
+    "rate_limits": "https://developers.openai.com/api/docs/guides/rate-limits.md",
+    "account": "User screenshots attached in the conversation; byte copies in evidence/"
+  },
+  "model_status": {
+    "status": "deprecated",
+    "announced_shutdown_date": "2026-12-11",
+    "max_input_tokens": 272000,
+    "account_availability_checked": false
+  },
+  "account_access": {
+    "previous_real_run_confirmed_snapshot": true,
+    "new_api_probe": false
+  },
+  "constraints": {
+    "provider": "openai",
+    "base_url": "https://api.openai.com/v1",
+    "model": "gpt-5-nano-2025-08-07",
+    "service_tier": "default",
+    "reasoning_effort": "minimal",
+    "max_completion_tokens": 2000,
+    "max_retries": 0,
+    "timeout_seconds": 180,
+    "runs": 1,
+    "planned_calls": 30,
+    "rpm": 5000,
+    "tpm": 2000000,
+    "max_wait_seconds": 120,
+    "transient_429_fallback_seconds": 60,
+    "retries": 0,
+    "on_quota_or_unknown_429": "stop",
+    "on_wait_over_limit": "stop",
+    "output_policy": "New separate run directory; preserve all historical reports."
+  },
+  "budget_proposal": {
+    "budget_usd": "1.00",
+    "reserved_before_usd": "0.28",
+    "new_run_estimated_usd": "0.3634197",
+    "new_run_ceiling_usd": "0.621",
+    "combined_ceiling_usd": "0.901",
+    "remaining_after_ceiling_usd": "0.099",
+    "within_one_dollar_if_account_condition_confirmed": true,
+    "prior_spend_source": "account.json",
+    "cache_discount_assumed": false,
+    "not_an_invoice": true,
+    "new_budget_not_granted_per_run": true,
+    "previous_reservation_without_account_reconciliation_usd": "0.6210",
+    "full_repeat_with_previous_reservation_fits": false
+  },
+  "simulation_zero_api_latency": {
+    "planned_start_seconds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      60.0,
+      60.0,
+      60.0,
+      60.0,
+      60.0,
+      60.0,
+      60.0,
+      60.0,
+      120.0,
+      120.0,
+      120.0,
+      120.0,
+      120.0,
+      120.0,
+      120.0,
+      120.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0,
+      180.0
+    ],
+    "attempts_by_start_seconds": {
+      "0.0": 8,
+      "60.0": 8,
+      "120.0": 8,
+      "180.0": 6
+    },
+    "wait_seconds": 180.0,
+    "maximum_sleep_chunk_seconds": 30,
+    "tokens_reserved_min": 228255,
+    "tokens_reserved_max": 228306,
+    "note": "Deterministic local timing simulation only, not measured model latency or a guarantee against server limits."
+  },
+  "checks": {
+    "network_and_client_creation_blocked": true,
+    "model_calls": 0,
+    "approval_gate_verified": true,
+    "plan_valid_for_current_code": true,
+    "same_plan_bytes_as_prior": true,
+    "within_context_input_and_single_request_tpm": true,
+    "prior_files_unchanged_before_document_update": 97
+  },
+  "approval": {
+    "paid_run_approved": false,
+    "required": "Explicit approval of this concrete plan, account-based prior-spend bound and total $1 budget. Previous no-paid-calls instruction remains active."
+  },
+  "local_preparation_seconds": 1.4190058749954915,
+  "artifact_sha256": {
+    "profile.json": "8796e0ff349b05fbf614d8b40d85ae9d04eb479ad043f682bda5dd420d8ea968",
+    "plan.json": "ed748637f81719bb6173831082eafc904934955735747e5549c6f7917929d0d2",
+    "account.json": "20c9c64e169d00e2a71073e91baa3cb63c75f260e0a5922b5ead1580af7afd2f"
+  }
+}
