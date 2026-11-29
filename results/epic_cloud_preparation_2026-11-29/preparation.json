@@ -1,0 +1,109 @@
+{
+  "prepared_at": "2026-11-29T05:34:39.432450+00:00",
+  "checked_on": "2026-11-29",
+  "commit": "329b3b26bbadd11082b315305579428ed5179f56",
+  "inputs": {
+    "catalog": {
+      "path": "/Users/shokanmustafa/Documents/NFACTORIAL courses/AI Engineer/Course materials/cinemaniac/films_big.json",
+      "sha256": "5bfc357d6fc74469678ad4655efdc6b5074abc2f0bfddba752fa01b15f247fc2"
+    },
+    "queries": {
+      "path": "/Users/shokanmustafa/Documents/NFACTORIAL courses/AI Engineer/Course materials/cinemaniac/queries_epic.json",
+      "sha256": "7f6c9698530b8b4b6e2ebfdd32c946285c17643a05bfc96a210ddbe739d62f19"
+    }
+  },
+  "local_baseline": "results/epic_local_2026-11-28/pipeline_qwen35.json",
+  "local_baseline_sha256": "0c14302d3055d7f6f5195206f54359e4d91730d1ce39d2cab9303a417861a7d0",
+  "tokenizer": {
+    "package": "tiktoken",
+    "version": "0.14.0",
+    "encoding": "o200k_base",
+    "python": "3.12.14",
+    "packages": {
+      "tiktoken": "0.14.0",
+      "regex": "2026.11.25",
+      "requests": "2.34.2",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "idna": "3.20",
+      "urllib3": "2.8.0",
+      "openai": "3.60.0",
+      "pydantic": "2.14.4",
+      "python-dotenv": "1.2.4"
+    },
+    "package_source": "https://pypi.org/project/tiktoken/0.14.0/",
+    "mapping_source": "https://github.com/openai/tiktoken/blob/0.14.0/tiktoken/model.py",
+    "mapping_sha256": "600f26902d1cf6a1a5f54e37be988b3e0d911f1ff17ba7060bb361f9b5295521",
+    "encoding_source": "https://github.com/openai/tiktoken/blob/0.14.0/tiktoken_ext/openai_public.py",
+    "encoding_source_sha256": "954392738e60d0fb6dca1dad80872efc47c8e2733babecbbf0a23970ed66c2cb",
+    "vocabulary_url": "https://openaipublic.blob.core.windows.net/encodings/o200k_base.tiktoken",
+    "vocabulary_sha256": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d",
+    "vocabulary_bytes": 3613922,
+    "vocabulary_matches_package_expected_hash": true,
+    "cache_directory": ".cache/tiktoken",
+    "environment_note": "uv --with overlay in project .cache/uv; base .venv, pyproject.toml and uv.lock unchanged."
+  },
+  "sources": {
+    "model": "https://developers.openai.com/api/docs/models/gpt-5.4-mini",
+    "pricing": "https://developers.openai.com/api/docs/pricing",
+    "counting_method": "https://developers.openai.com/cookbook/examples/how_to_count_tokens_with_tiktoken",
+    "cache_policy": "https://developers.openai.com/api/docs/guides/prompt-caching",
+    "confirmed": {
+      "snapshot": "gpt-5.4-mini-2026-03-17",
+      "context_window": 400000,
+      "max_output_tokens_supported": 128000,
+      "chat_completions": true,
+      "structured_outputs": true,
+      "reasoning_effort_none": true,
+      "standard_input_usd_per_million": "0.75",
+      "standard_output_usd_per_million": "4.50",
+      "cached_input_usd_per_million": "0.075",
+      "cached_discount_used_in_plan": false
+    }
+  },
+  "assumptions": [
+    "Standard public OpenAI endpoint https://api.openai.com/v1, standard processing; no regional premium, Batch/Flex/Fast or tools.",
+    "No automatic retries. Model availability, project rate limits, credits and service tier have not been tested by an API call.",
+    "Framing 64 and safety 8192 are explicit project reserves, not provider-measured counts.",
+    "catalog_tokens is the exact tokenizer count of the transmitted catalogue JSON; full input remains a local estimate.",
+    "All inputs priced as uncached at the verified standard rate; actual cache savings are not promised.",
+    "One run of all 30 queries, output capped at 2000 tokens per attempt; estimates exclude taxes and exchange-rate effects."
+  ],
+  "summary": {
+    "film_count": 1041,
+    "query_count": 30,
+    "runs": 1,
+    "planned_calls": 30,
+    "catalog_tokens": 217477,
+    "input_tokens_estimate_min": 226255,
+    "input_tokens_estimate_max": 226306,
+    "total_input_tokens_estimate": 6788394,
+    "total_output_limit": 60000,
+    "context_headroom_min": 171694,
+    "estimated_usd": "5.3612955",
+    "ceiling_usd": "9.225",
+    "local_preparation_seconds": 2.1943112080043647
+  },
+  "approval": {
+    "paid_run_approved": false,
+    "blocked_without_explicit_approval": true
+  },
+  "checks": {
+    "network_and_client_creation_blocked_during_calculation": true,
+    "all_tracked_files_unchanged": true,
+    "tracked_files_checked": 77,
+    "root_calls_lines": 729,
+    "local_epic_calls_lines": 30,
+    "independent_token_and_decimal_recalculation": true
+  },
+  "artifact_sha256": {
+    "profile.json": "d0c6e0ac4343279c61159e7eb3e82c94509b43f6aaefeff6ad9fc714adc55fd0",
+    "plan.json": "98e1f0d6a92c9d92a96ddb92048f4951364b61166452113c0e121e644d967407"
+  },
+  "reproduction": {
+    "environment": "UV_CACHE_DIR=.cache/uv TIKTOKEN_CACHE_DIR=.cache/tiktoken",
+    "command": "uv run --offline --frozen --no-sync --no-env-file --no-python-downloads --with tiktoken==0.14.0 python",
+    "calculation": "films = load_films(Path(\"films_big.json\"))\nqueries = load_queries(Path(\"queries_epic.json\"), films)\nplan = plan_full_catalog(films, queries, profile, tiktoken.encoding_for_model(profile[\"model\"]), runs=1)",
+    "note": "Use a fresh output directory; offline mode requires the tokenizer package and vocabulary cache already prepared. No model client is needed."
+  }
+}

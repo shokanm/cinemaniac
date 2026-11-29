@@ -1,0 +1,13 @@
+{
+  "model": "gpt-5.4-mini-2026-03-17",
+  "encoding": "o200k_base",
+  "context_window": 400000,
+  "max_completion_tokens": 2000,
+  "framing_tokens": 64,
+  "safety_tokens": 8192,
+  "input_usd_per_million": "0.75",
+  "output_usd_per_million": "4.50",
+  "model_source": "https://developers.openai.com/api/docs/models/gpt-5.4-mini",
+  "pricing_source": "https://developers.openai.com/api/docs/pricing",
+  "checked_on": "2026-11-29"
+}
